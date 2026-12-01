@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Gauge, Zap } from "lucide-react";
+import { Flame, Gauge, ShieldAlert } from "lucide-react";
 
 export default function StyleQuadrantSection({
   t,

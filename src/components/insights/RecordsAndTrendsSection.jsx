@@ -1,5 +1,5 @@
 import React from "react";
-import { Award, Flame, Gauge, ShieldAlert, TrendingUp, Zap } from "lucide-react";
+import { Award, Flame, Gauge, ShieldAlert, Target, Zap } from "lucide-react";
 
 export default function RecordsAndTrendsSection({
   t,
@@ -7,6 +7,7 @@ export default function RecordsAndTrendsSection({
   pName,
   playerMap,
   endOfSeasonList,
+  betVictorList,
   crucibleBubble,
   tourSurvivalBubble,
   longKings,

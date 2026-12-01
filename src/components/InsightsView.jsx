@@ -317,6 +317,7 @@ export default function InsightsView({
         pName={pName}
         playerMap={playerMap}
         endOfSeasonList={endOfSeasonList}
+        betVictorList={betVictorList}
         crucibleBubble={crucibleBubble}
         tourSurvivalBubble={tourSurvivalBubble}
         longKings={longKings}
