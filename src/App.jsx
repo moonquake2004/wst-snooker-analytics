@@ -1,0 +1,722 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Award, BarChart3, Calendar, Globe, RefreshCw, Search, Swords, Trophy, Zap } from "lucide-react";
+import PlayerModal from "./components/PlayerModal.jsx";
+import H2HView from "./components/H2HView.jsx";
+import TournamentsView from "./components/TournamentsView.jsx";
+import InsightsView from "./components/InsightsView.jsx";
+import { TRANSLATIONS, formatT } from "./i18n.js";
+
+export default function App() {
+  const [data, setData] = useState(null);
+  const [syncing, setSyncing] = useState(false);
+  const [lang, setLang] = useState("zh");
+  const [tab, setTab] = useState("rankings");
+  const [filterMode, setFilterMode] = useState("all");
+  const [search, setSearch] = useState("");
+  const [sortKey, setSortKey] = useState("rank");
+  const [sortAsc, setSortAsc] = useState(true);
+  const [selectedPlayer, setSelectedPlayer] = useState(null);
+  const [champMode, setChampMode] = useState("active");
+  const [allTimeFilter, setAllTimeFilter] = useState("all");
+  const [h2hA, setH2hA] = useState("Zhao Xintong");
+  const [h2hB, setH2hB] = useState("Xiao Guodong");
+
+  const t = TRANSLATIONS[lang];
+  const pName = (p) => (lang === "zh" ? p?.nameZh || p?.name : p?.name) || "-";
+
+  const syncLive = useCallback(async () => {
+    setSyncing(true);
+    try {
+      const res = await fetch("/api/refresh");
+      if (res.ok) {
+        const fresh = await res.json();
+        if (fresh?.players) setData(fresh);
+      }
+    } catch {
+      // Keep existing loaded data if offline
+    } finally {
+      setSyncing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetch("./data/snooker_data.json")
+      .then((res) => res.json())
+      .then((json) => {
+        setData(json);
+        // Auto-sync live results in background on initial load
+        syncLive();
+      });
+    const timer = setInterval(syncLive, 5 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, [syncLive]);
+
+  const players = data?.players || [];
+  const matches = data?.matches || [];
+  const tournaments = data?.tournaments || [];
+
+  const filteredPlayers = useMemo(() => {
+    let list = players.map((p) => ({
+      ...p,
+      titles: p.career?.rankingTitles ?? 0,
+    }));
+    if (filterMode === "chn") {
+      list = list.filter((p) => p.country === "CHN");
+    } else if (filterMode === "top16") {
+      list = list.filter((p) => p.rank && p.rank <= 16);
+    } else if (filterMode === "qualified") {
+      list = list.filter((p) => p.matches >= 15);
+    } else if (filterMode === "champions") {
+      list = list.filter((p) => p.titles > 0);
+    }
+    const q = search.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          (p.nameZh && p.nameZh.toLowerCase().includes(q)) ||
+          p.country.toLowerCase().includes(q) ||
+          (p.countryZh && p.countryZh.toLowerCase().includes(q)) ||
+          (p.nickname && p.nickname.toLowerCase().includes(q)) ||
+          (p.nicknameZh && p.nicknameZh.toLowerCase().includes(q))
+      );
+    }
+    return [...list].sort((a, b) => {
+      const va = a[sortKey] ?? (sortAsc ? 999999 : -1);
+      const vb = b[sortKey] ?? (sortAsc ? 999999 : -1);
+      if (typeof va === "string" && typeof vb === "string") {
+        return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+      }
+      return sortAsc ? va - vb : vb - va;
+    });
+  }, [players, filterMode, search, sortKey, sortAsc]);
+
+  const topChampions = useMemo(() => {
+    return [...players]
+      .filter((p) => (p.career?.rankingTitles ?? 0) > 0)
+      .sort((a, b) => (b.career?.rankingTitles ?? 0) - (a.career?.rankingTitles ?? 0) || (b.career?.tripleCrownTitles ?? 0) - (a.career?.tripleCrownTitles ?? 0))
+      .slice(0, 10);
+  }, [players]);
+
+  const allTimeChampions = data?.allTimeChampions || [];
+  const filteredAllTime = useMemo(() => {
+    if (allTimeFilter === "active") return allTimeChampions.filter((c) => c.active);
+    if (allTimeFilter === "retired") return allTimeChampions.filter((c) => !c.active);
+    return allTimeChampions;
+  }, [allTimeChampions, allTimeFilter]);
+
+  const allTimePrize = data?.allTimePrize || [];
+  const filteredPrize = useMemo(() => {
+    if (allTimeFilter === "active") return allTimePrize.filter((c) => c.active);
+    if (allTimeFilter === "retired") return allTimePrize.filter((c) => !c.active);
+    return allTimePrize;
+  }, [allTimePrize, allTimeFilter]);
+
+  const allTime147 = data?.allTime147 || [];
+  const filtered147 = useMemo(() => {
+    if (allTimeFilter === "active") return allTime147.filter((c) => c.active);
+    if (allTimeFilter === "retired") return allTime147.filter((c) => !c.active);
+    return allTime147;
+  }, [allTime147, allTimeFilter]);
+
+  const allTimeCent = data?.allTimeCenturies || [];
+  const filteredCent = useMemo(() => {
+    if (allTimeFilter === "active") return allTimeCent.filter((c) => c.active);
+    if (allTimeFilter === "retired") return allTimeCent.filter((c) => !c.active);
+    return allTimeCent;
+  }, [allTimeCent, allTimeFilter]);
+
+  const handleSort = (key) => {
+    if (sortKey === key) {
+      setSortAsc(!sortAsc);
+    } else {
+      setSortKey(key);
+      setSortAsc(key === "rank" || key === "ast");
+    }
+  };
+
+  const openPlayerByName = (name) => {
+    const found = players.find((p) => p.name === name);
+    if (found) setSelectedPlayer(found);
+  };
+
+  const startCompare = (name) => {
+    setH2hA(name);
+    if (h2hB === name) {
+      setH2hB(players.find((p) => p.name !== name)?.name || "Mark Selby");
+    }
+    setTab("h2h");
+  };
+
+  const completedCount = useMemo(
+    () => matches.filter((m) => m.status === "Completed").length,
+    [matches]
+  );
+
+  const topWinRatePlayer = useMemo(() => {
+    return [...players]
+      .filter((p) => p.matches >= 15)
+      .sort((a, b) => b.winRate - a.winRate)[0];
+  }, [players]);
+
+  const topCenturyPlayer = useMemo(() => {
+    return [...players].sort((a, b) => (b.centuries || 0) - (a.centuries || 0))[0];
+  }, [players]);
+
+  if (!data) {
+    return (
+      <div className="app-shell" style={{ display: "grid", placeItems: "center", minHeight: "80vh" }}>
+        <div style={{ color: "var(--gold)", fontFamily: "var(--font-display)", fontSize: 18 }}>
+          {t.loading}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="brand">
+          <div className="brand-badge">147</div>
+          <div>
+            <h1>WST Snooker Analytics</h1>
+            <p>
+              {t.brandSub}
+              {data.updatedAt ? ` · ${t.lastUpdated} ${data.updatedAt}` : ""}
+            </p>
+          </div>
+        </div>
+
+        <div className="controls-row">
+          <nav className="nav-tabs">
+            <button className={`nav-tab ${tab === "rankings" ? "active" : ""}`} onClick={() => setTab("rankings")}>
+              <Trophy size={15} />
+              {t.tabRankings}
+            </button>
+            <button className={`nav-tab ${tab === "h2h" ? "active" : ""}`} onClick={() => setTab("h2h")}>
+              <Swords size={15} />
+              {t.tabH2h}
+            </button>
+            <button className={`nav-tab ${tab === "tournaments" ? "active" : ""}`} onClick={() => setTab("tournaments")}>
+              <Calendar size={15} />
+              {t.tabTournaments}
+            </button>
+            <button className={`nav-tab ${tab === "insights" ? "active" : ""}`} onClick={() => setTab("insights")}>
+              <BarChart3 size={15} />
+              {t.tabInsights}
+            </button>
+          </nav>
+
+          <button
+            className="pill-btn"
+            onClick={syncLive}
+            disabled={syncing}
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
+          >
+            <RefreshCw size={14} className={syncing ? "spin" : ""} />
+            {syncing ? t.syncingBtn : t.syncBtn}
+          </button>
+
+          <button
+            className="pill-btn active"
+            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 14px" }}
+            aria-label="Switch language"
+          >
+            <Globe size={14} />
+            {lang === "zh" ? "EN / 中文" : "中文 / EN"}
+          </button>
+        </div>
+      </header>
+
+      <section className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span>{t.kpiWorldNo1}</span>
+            <Trophy size={15} color="var(--gold)" />
+          </div>
+          <div className="kpi-value">{pName(players[0])}</div>
+          <div className="kpi-sub mono">£{(players[0]?.prizeMoney || 0).toLocaleString()}</div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span>{t.kpiWinRateKing}</span>
+            <BarChart3 size={15} color="var(--emerald)" />
+          </div>
+          <div className="kpi-value">{pName(topWinRatePlayer)}</div>
+          <div className="kpi-sub mono">
+            {topWinRatePlayer?.winRate}% ({topWinRatePlayer?.wins}{t.winsShort}{topWinRatePlayer?.losses}{t.lossesShort})
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span>{t.kpiCenturyKing}</span>
+            <Zap size={15} color="var(--gold)" />
+          </div>
+          <div className="kpi-value">{pName(topCenturyPlayer)}</div>
+          <div className="kpi-sub mono">
+            {topCenturyPlayer?.centuries || 0} {t.kpiCenturiesUnit}
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-label">
+            <span>{t.kpiCompletedMatches}</span>
+            <Award size={15} color="var(--sky)" />
+          </div>
+          <div className="kpi-value mono">{completedCount.toLocaleString()}</div>
+          <div className="kpi-sub">{formatT(t.kpiTournamentsSub, { n: tournaments.length })}</div>
+        </div>
+      </section>
+
+      {tab === "rankings" && (
+        <>
+          <section className="panel">
+            <div className="panel-header" style={{ marginBottom: 12 }}>
+              <div>
+                <div className="panel-title">
+                  <Award size={18} color="var(--gold)" />
+                  {champMode === "active"
+                    ? t.championsBoardTitle
+                    : champMode === "alltime"
+                      ? formatT(t.championsBoardAllTimeTitle, { n: filteredAllTime.length })
+                      : champMode === "prize"
+                        ? formatT(t.prizeBoardAllTimeTitle, { n: filteredPrize.length })
+                        : champMode === "147"
+                          ? formatT(t.board147Title, { n: filtered147.length })
+                          : t.boardCentTitle}
+                </div>
+                <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
+                  {champMode === "prize"
+                    ? t.prizeBoardSub
+                    : champMode === "147"
+                      ? t.board147Sub
+                      : champMode === "cent"
+                        ? t.boardCentSub
+                        : t.championsBoardSub}
+                </div>
+              </div>
+              <div className="controls-row">
+                <button
+                  className={`pill-btn ${champMode === "active" ? "active" : ""}`}
+                  onClick={() => setChampMode("active")}
+                >
+                  {t.championsModeActive}
+                </button>
+                <button
+                  className={`pill-btn ${champMode === "alltime" ? "active" : ""}`}
+                  onClick={() => setChampMode("alltime")}
+                >
+                  {t.championsModeAllTime}
+                </button>
+                <button
+                  className={`pill-btn ${champMode === "prize" ? "active" : ""}`}
+                  onClick={() => setChampMode("prize")}
+                >
+                  {t.championsModePrize}
+                </button>
+                <button
+                  className={`pill-btn ${champMode === "147" ? "active" : ""}`}
+                  onClick={() => setChampMode("147")}
+                >
+                  {t.championsMode147}
+                </button>
+                <button
+                  className={`pill-btn ${champMode === "cent" ? "active" : ""}`}
+                  onClick={() => setChampMode("cent")}
+                >
+                  {t.championsModeCent}
+                </button>
+                <button
+                  className={`pill-btn ${filterMode === "champions" ? "active" : ""}`}
+                  onClick={() => {
+                    setFilterMode("champions");
+                    setSortKey("titles");
+                    setSortAsc(false);
+                  }}
+                >
+                  {t.filterChampions}
+                </button>
+              </div>
+            </div>
+
+            {champMode !== "active" && (
+              <div className="controls-row" style={{ marginBottom: 12 }}>
+                <button className={`pill-btn ${allTimeFilter === "all" ? "active" : ""}`} onClick={() => setAllTimeFilter("all")}>
+                  {formatT(t.championsFilterAll, {
+                    n:
+                      champMode === "prize"
+                        ? allTimePrize.length
+                        : champMode === "147"
+                          ? allTime147.length
+                          : champMode === "cent"
+                            ? allTimeCent.length
+                            : allTimeChampions.length,
+                  })}
+                </button>
+                <button className={`pill-btn ${allTimeFilter === "active" ? "active" : ""}`} onClick={() => setAllTimeFilter("active")}>
+                  {t.championsFilterActiveOnly}
+                </button>
+                <button className={`pill-btn ${allTimeFilter === "retired" ? "active" : ""}`} onClick={() => setAllTimeFilter("retired")}>
+                  {t.championsFilterRetiredOnly}
+                </button>
+              </div>
+            )}
+
+            {champMode === "active" ? (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
+                  gap: 10,
+                }}
+              >
+                {topChampions.map((p, idx) => (
+                  <div
+                    key={p.id}
+                    onClick={() => setSelectedPlayer(p)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      padding: "10px 12px",
+                      borderRadius: 12,
+                      background: "var(--bg-elevated)",
+                      border: `1px solid ${idx < 3 ? "var(--border-bright)" : "var(--border)"}`,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <span className="mono" style={{ fontWeight: 700, fontSize: 13, color: idx < 3 ? "var(--gold)" : "var(--text-muted)", width: 22 }}>
+                      #{idx + 1}
+                    </span>
+                    {p.avatar && <img src={p.avatar} alt={pName(p)} className="avatar" loading="lazy" />}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 600, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {pName(p)}
+                      </div>
+                      <div className="mono" style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2 }}>
+                        <span style={{ color: "var(--gold)", fontWeight: 700 }}>{p.career?.rankingTitles ?? 0}{t.colTitles}</span>
+                        {" · "}
+                        {p.career?.runnerUps ?? 0}{t.colRunnerUps}
+                        {" · "}
+                        {t.colTripleCrown} {p.career?.tripleCrownTitles ?? 0}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : champMode === "alltime" ? (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+                  gap: 10,
+                  maxHeight: 420,
+                  overflowY: "auto",
+                }}
+              >
+                {filteredAllTime.map((c, idx) => {
+                  const actPlayer = c.active ? players.find((p) => p.name === c.name) : null;
+                  return (
+                    <div
+                      key={c.name}
+                      onClick={() => actPlayer && setSelectedPlayer(actPlayer)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "10px 12px",
+                        borderRadius: 12,
+                        background: "var(--bg-elevated)",
+                        border: `1px solid ${idx < 5 ? "var(--border-bright)" : "var(--border)"}`,
+                        cursor: actPlayer ? "pointer" : "default",
+                      }}
+                    >
+                      <span className="mono" style={{ fontWeight: 700, fontSize: 13, color: idx < 5 ? "var(--gold)" : "var(--text-muted)", width: 26 }}>
+                        #{idx + 1}
+                      </span>
+                      {c.avatar ? (
+                        <img src={c.avatar} alt={c.nameZh} className="avatar" loading="lazy" />
+                      ) : (
+                        <div className="avatar" style={{ display: "grid", placeItems: "center", fontSize: 11, color: "var(--text-muted)" }}>
+                          {(c.nameZh || c.name).slice(0, 1)}
+                        </div>
+                      )}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                          <span style={{ fontWeight: 600, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {lang === "zh" ? c.nameZh || c.name : c.name}
+                          </span>
+                          <span className={c.active ? "badge-win" : "country-tag"} style={{ fontSize: 10, padding: "1px 5px" }}>
+                            {c.active ? t.statusActiveTag : t.statusRetiredTag}
+                          </span>
+                        </div>
+                        <div className="mono" style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2 }}>
+                          <span style={{ color: "var(--gold)", fontWeight: 700 }}>{c.titles}{t.colTitles}</span>
+                          {c.worldTitles > 0 ? ` · ${t.worldTitlesShort} ${c.worldTitles}` : ""}
+                          {c.firstYear ? ` · ${c.firstYear}~${c.latestYear}` : ""}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : champMode === "prize" ? (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+                  gap: 10,
+                  maxHeight: 420,
+                  overflowY: "auto",
+                }}
+              >
+                {filteredPrize.map((c, idx) => {
+                  const actPlayer = c.active ? players.find((p) => p.name === c.name) : null;
+                  return (
+                    <div
+                      key={c.name}
+                      onClick={() => actPlayer && setSelectedPlayer(actPlayer)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "10px 12px",
+                        borderRadius: 12,
+                        background: "var(--bg-elevated)",
+                        border: `1px solid ${idx < 5 ? "var(--border-bright)" : "var(--border)"}`,
+                        cursor: actPlayer ? "pointer" : "default",
+                      }}
+                    >
+                      <span className="mono" style={{ fontWeight: 700, fontSize: 13, color: idx < 5 ? "var(--gold)" : "var(--text-muted)", width: 26 }}>
+                        #{idx + 1}
+                      </span>
+                      {actPlayer?.avatar ? (
+                        <img src={actPlayer.avatar} alt={c.nameZh} className="avatar" loading="lazy" />
+                      ) : (
+                        <div className="avatar" style={{ display: "grid", placeItems: "center", fontSize: 11, color: "var(--text-muted)" }}>
+                          {(c.nameZh || c.name).slice(0, 1)}
+                        </div>
+                      )}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                          <span style={{ fontWeight: 600, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {lang === "zh" ? c.nameZh || c.name : c.name}
+                          </span>
+                          <span className={c.active ? "badge-win" : "country-tag"} style={{ fontSize: 10, padding: "1px 5px" }}>
+                            {c.active ? t.statusActiveTag : t.statusRetiredTag}
+                          </span>
+                        </div>
+                        <div className="mono" style={{ fontSize: 11, color: "var(--gold)", fontWeight: 700, marginTop: 2 }}>
+                          £{c.prizeMillion.toFixed(2)} {t.millionUnit}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+                  gap: 10,
+                  maxHeight: 420,
+                  overflowY: "auto",
+                }}
+              >
+                {(champMode === "147" ? filtered147 : filteredCent).map((c, idx) => {
+                  const actPlayer = c.active ? players.find((p) => p.name === c.name) : null;
+                  return (
+                    <div
+                      key={c.name}
+                      onClick={() => actPlayer && setSelectedPlayer(actPlayer)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "10px 12px",
+                        borderRadius: 12,
+                        background: "var(--bg-elevated)",
+                        border: `1px solid ${idx < 5 ? "var(--border-bright)" : "var(--border)"}`,
+                        cursor: actPlayer ? "pointer" : "default",
+                      }}
+                    >
+                      <span className="mono" style={{ fontWeight: 700, fontSize: 13, color: idx < 5 ? "var(--gold)" : "var(--text-muted)", width: 26 }}>
+                        #{idx + 1}
+                      </span>
+                      {c.avatar ? (
+                        <img src={c.avatar} alt={c.nameZh} className="avatar" loading="lazy" />
+                      ) : (
+                        <div className="avatar" style={{ display: "grid", placeItems: "center", fontSize: 11, color: "var(--text-muted)" }}>
+                          {(c.nameZh || c.name).slice(0, 1)}
+                        </div>
+                      )}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                          <span style={{ fontWeight: 600, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {lang === "zh" ? c.nameZh || c.name : c.name}
+                          </span>
+                          <span className={c.active ? "badge-win" : "country-tag"} style={{ fontSize: 10, padding: "1px 5px" }}>
+                            {c.active ? t.statusActiveTag : t.statusRetiredTag}
+                          </span>
+                        </div>
+                        <div className="mono" style={{ fontSize: 11, color: "var(--gold)", fontWeight: 700, marginTop: 2 }}>
+                          {champMode === "147" ? `${c.count} ${t.unit147}` : `${c.threshold}${t.unitCentPlus}`}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          <section className="panel">
+            <div className="panel-header">
+              <div className="panel-title">
+                <Trophy size={18} color="var(--gold)" />
+                {formatT(t.rankingsTitle, { n: filteredPlayers.length })}
+              </div>
+
+              <div className="controls-row">
+                <div style={{ position: "relative" }}>
+                  <Search
+                    size={14}
+                    color="var(--text-muted)"
+                    style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }}
+                  />
+                  <input
+                    className="input"
+                    placeholder={t.searchPlayers}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    style={{ paddingLeft: 30, width: 210 }}
+                  />
+                </div>
+
+                <button className={`pill-btn ${filterMode === "all" ? "active" : ""}`} onClick={() => { setFilterMode("all"); setSortKey("rank"); setSortAsc(true); }}>
+                  {t.filterAll}
+                </button>
+                <button className={`pill-btn ${filterMode === "top16" ? "active" : ""}`} onClick={() => setFilterMode("top16")}>
+                  {t.filterTop16}
+                </button>
+                <button className={`pill-btn ${filterMode === "chn" ? "active" : ""}`} onClick={() => setFilterMode("chn")}>
+                  {t.filterChn}
+                </button>
+                <button className={`pill-btn ${filterMode === "qualified" ? "active" : ""}`} onClick={() => setFilterMode("qualified")}>
+                  {t.filterQualified}
+                </button>
+                <button className={`pill-btn ${filterMode === "champions" ? "active" : ""}`} onClick={() => { setFilterMode("champions"); setSortKey("titles"); setSortAsc(false); }}>
+                  {t.filterChampions}
+                </button>
+              </div>
+            </div>
+
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th onClick={() => handleSort("rank")}>{t.colRank}</th>
+                    <th onClick={() => handleSort("name")}>{t.colPlayer}</th>
+                    <th onClick={() => handleSort("country")}>{t.colAssoc}</th>
+                    <th onClick={() => handleSort("prizeMoney")}>{t.colPrize}</th>
+                    <th onClick={() => handleSort("titles")}>{t.colTitles}</th>
+                    <th onClick={() => handleSort("winRate")}>{t.colWinRate}</th>
+                    <th onClick={() => handleSort("wins")}>{t.colRecord}</th>
+                    <th onClick={() => handleSort("frameWinRate")}>{t.colFrameRate}</th>
+                    <th onClick={() => handleSort("centuries")}>{t.colCenturies}</th>
+                    <th onClick={() => handleSort("ast")}>{t.colAst}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredPlayers.map((p) => (
+                    <tr key={p.id} className="clickable-row" onClick={() => setSelectedPlayer(p)}>
+                      <td className="mono" style={{ color: p.rank <= 16 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>
+                        #{p.rank}
+                      </td>
+                      <td>
+                        <div className="player-cell">
+                          {p.avatar && <img src={p.avatar} alt={pName(p)} className="avatar" loading="lazy" />}
+                          <div>
+                            <div style={{ fontWeight: 600 }}>{pName(p)}</div>
+                            <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                              {lang === "zh" ? p.name : p.nickname || ""}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span className={`country-tag ${p.country === "CHN" ? "chn" : ""}`}>{lang === "zh" ? p.countryZh || p.country : p.country}</span>
+                      </td>
+                      <td className="mono">£{p.prizeMoney.toLocaleString()}</td>
+                      <td className="mono" style={{ color: p.titles > 0 ? "var(--gold)" : "var(--text-muted)", fontWeight: p.titles > 0 ? 700 : 400 }}>
+                        {p.titles}
+                      </td>
+                      <td>
+                        <div className="bar-track">
+                          <div className="bar-fill" style={{ width: `${Math.min(100, p.winRate)}%` }} />
+                        </div>
+                        <span className="mono">{p.winRate}%</span>
+                      </td>
+                      <td className="mono" style={{ color: "var(--text-muted)" }}>
+                        {p.wins}{t.winsShort} {p.losses}{t.lossesShort}
+                      </td>
+                      <td className="mono">{p.frameWinRate}%</td>
+                      <td className="mono" style={{ color: "var(--gold)" }}>{p.centuries ?? "-"}</td>
+                      <td className="mono">{p.ast ? `${p.ast}s` : "-"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      )}
+
+      {tab === "h2h" && (
+        <H2HView
+          players={players}
+          matches={matches}
+          playerAName={h2hA}
+          playerBName={h2hB}
+          setPlayerAName={setH2hA}
+          setPlayerBName={setH2hB}
+          lang={lang}
+        />
+      )}
+
+      {tab === "tournaments" && (
+        <TournamentsView
+          tournaments={tournaments}
+          matches={matches}
+          onSelectPlayerName={openPlayerByName}
+          lang={lang}
+        />
+      )}
+
+      {tab === "insights" && (
+        <InsightsView
+          players={players}
+          matches={matches}
+          oneYearList={data?.oneYearList || []}
+          endOfSeasonList={data?.endOfSeasonList || []}
+          betVictorList={data?.betVictorList || []}
+          stats147={data?.stats147 || {}}
+          onSelectPlayer={setSelectedPlayer}
+          lang={lang}
+        />
+      )}
+
+      <PlayerModal
+        player={selectedPlayer}
+        matches={matches}
+        onClose={() => setSelectedPlayer(null)}
+        onCompare={startCompare}
+        lang={lang}
+      />
+    </div>
+  );
+}

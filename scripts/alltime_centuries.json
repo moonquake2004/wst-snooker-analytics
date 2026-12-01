@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Ronnie O'Sullivan",
+    "nameZh": "罗尼·奥沙利文",
+    "threshold": 1300,
+    "date": "16 August 2025",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/465528d0-9f45-11ee-891e-cf1c675ba461.png"
+  },
+  {
+    "name": "Judd Trump",
+    "nameZh": "贾德·特鲁姆普",
+    "threshold": 1100,
+    "date": "16 September 2025",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/b217a330-9b95-11ee-a374-adc81d8d39cb.png"
+  },
+  {
+    "name": "John Higgins",
+    "nameZh": "约翰·希金斯",
+    "threshold": 1000,
+    "date": "19 September 2024",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/09ede500-9b3d-11ee-aad9-bff8f06264c6.png"
+  },
+  {
+    "name": "Mark Selby",
+    "nameZh": "马克·塞尔比",
+    "threshold": 900,
+    "date": "13 August 2025",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/2ac033b0-9b8c-11ee-8797-bd4329db509d.png"
+  },
+  {
+    "name": "Stephen Hendry",
+    "nameZh": "斯蒂芬·亨德利",
+    "threshold": 700,
+    "date": "30 January 2007",
+    "active": false,
+    "avatar": null
+  },
+  {
+    "name": "Stuart Bingham",
+    "nameZh": "斯图尔特·宾汉姆",
+    "threshold": 600,
+    "date": "10 January 2025",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/1d6bc490-6fe2-11f1-99da-8bc343e463ff.png"
+  },
+  {
+    "name": "Marco Fu",
+    "nameZh": "傅家俊",
+    "threshold": 500,
+    "date": "12 December 2019",
+    "active": true,
+    "avatar": "https://images.gc.wstservices.co.uk/fit-in/240x240/1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png"
+  }
+]

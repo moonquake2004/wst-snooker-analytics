@@ -1,0 +1,22 @@
+[
+  {"name": "Ronnie O'Sullivan", "nameZh": "罗尼·奥沙利文", "prizeMillion": 15.20, "active": true},
+  {"name": "John Higgins", "nameZh": "约翰·希金斯", "prizeMillion": 11.30, "active": true},
+  {"name": "Judd Trump", "nameZh": "贾德·特鲁姆普", "prizeMillion": 10.30, "active": true},
+  {"name": "Mark Selby", "nameZh": "马克·塞尔比", "prizeMillion": 9.60, "active": true},
+  {"name": "Mark Williams", "nameZh": "马克·威廉姆斯", "prizeMillion": 9.00, "active": true},
+  {"name": "Stephen Hendry", "nameZh": "斯蒂芬·亨德利", "prizeMillion": 8.80, "active": false},
+  {"name": "Neil Robertson", "nameZh": "尼尔·罗伯逊", "prizeMillion": 8.30, "active": true},
+  {"name": "Shaun Murphy", "nameZh": "肖恩·墨菲", "prizeMillion": 7.10, "active": true},
+  {"name": "Mark Allen", "nameZh": "马克·艾伦", "prizeMillion": 6.18, "active": true},
+  {"name": "Steve Davis", "nameZh": "史蒂夫·戴维斯", "prizeMillion": 5.60, "active": false},
+  {"name": "Ding Junhui", "nameZh": "丁俊晖", "prizeMillion": 5.40, "active": true},
+  {"name": "Kyren Wilson", "nameZh": "凯伦·威尔逊", "prizeMillion": 5.35, "active": true},
+  {"name": "Barry Hawkins", "nameZh": "巴里·霍金斯", "prizeMillion": 4.44, "active": true},
+  {"name": "Stuart Bingham", "nameZh": "斯图尔特·宾汉姆", "prizeMillion": 4.35, "active": true},
+  {"name": "Ali Carter", "nameZh": "阿里·卡特", "prizeMillion": 4.10, "active": true},
+  {"name": "Marco Fu", "nameZh": "傅家俊", "prizeMillion": 2.77, "active": true},
+  {"name": "Graeme Dott", "nameZh": "格雷姆·多特", "prizeMillion": 2.66, "active": false},
+  {"name": "Jimmy White", "nameZh": "吉米·怀特", "prizeMillion": 2.50, "active": true},
+  {"name": "Peter Ebdon", "nameZh": "彼得·艾伯顿", "prizeMillion": 2.40, "active": false},
+  {"name": "Ken Doherty", "nameZh": "肯·达赫迪", "prizeMillion": 2.00, "active": true}
+]
