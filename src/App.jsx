@@ -10,6 +10,17 @@ const isLocal =
   typeof window !== "undefined" &&
   (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
+const NETLIFY_REFRESH_URL = "https://wst-snooker-analytics.netlify.app/api/refresh";
+
+function getRefreshEndpoint() {
+  if (typeof window === "undefined") return "/api/refresh";
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host.endsWith("netlify.app")) {
+    return "/api/refresh";
+  }
+  return NETLIFY_REFRESH_URL;
+}
+
 export default function App() {
   const [data, setData] = useState(null);
   const [matches, setMatches] = useState([]);
@@ -50,15 +61,79 @@ export default function App() {
     }
   }, [matchesLoaded]);
 
+  const tournamentsRef = useRef([]);
+  useEffect(() => {
+    tournamentsRef.current = data?.tournaments || [];
+  }, [data?.tournaments]);
+
   const syncLive = useCallback(async () => {
-    if (!isLocal) return;
     setSyncing(true);
     try {
-      const res = await fetch("/api/refresh");
+      let endpoint = getRefreshEndpoint();
+      const tList = tournamentsRef.current;
+      if (!isLocal && tList.length) {
+        const now = Date.now();
+        const startCut = new Date(now - 14 * 86400000).toISOString().slice(0, 10);
+        const endCut = new Date(now + 7 * 86400000).toISOString().slice(0, 10);
+        const activeTids = tList
+          .filter((tr) => tr.status === "Live" || (tr.startDate && tr.startDate <= endCut && (tr.endDate || tr.startDate) >= startCut))
+          .slice(0, 5)
+          .map((tr) => tr.id);
+        if (activeTids.length) {
+          endpoint += `?tids=${encodeURIComponent(activeTids.join(","))}`;
+        }
+      }
+
+      const res = await fetch(endpoint);
       if (res.ok) {
         const fresh = await res.json();
-        if (fresh?.players) setData(fresh);
-        if (matchesLoaded) await loadMatches(true);
+        if (fresh?.players) {
+          setData(fresh);
+          if (matchesLoaded) await loadMatches(true);
+        } else if (fresh?.mode === "patch") {
+          setData((prev) => {
+            if (!prev) return prev;
+            const wrMap = new Map((fresh.worldRankings || []).map((r) => [r.name, r]));
+            const nextPlayers = (prev.players || [])
+              .map((p) => {
+                const wr = wrMap.get(p.name);
+                return wr ? { ...p, rank: wr.pos ?? p.rank, prizeMoney: wr.prizeMoney ?? p.prizeMoney } : p;
+              })
+              .sort((a, b) => (a.rank || 999) - (b.rank || 999));
+
+            const oyMap = new Map((fresh.oneYearList || []).map((r) => [r.name, r]));
+            const nextOneYear = (prev.oneYearList || []).map((item) => {
+              const oy = oyMap.get(item.name);
+              return oy ? { ...item, pos: oy.pos ?? item.pos, prizeMoney: oy.prizeMoney ?? item.prizeMoney } : item;
+            });
+
+            return {
+              ...prev,
+              generatedAt: fresh.generatedAt || prev.generatedAt,
+              players: nextPlayers,
+              oneYearList: nextOneYear,
+            };
+          });
+
+          if (fresh.matchUpdates?.length) {
+            const patchMap = new Map(fresh.matchUpdates.map((u) => [u.id, u]));
+            setMatches((prev) =>
+              prev.map((m) => {
+                const u = patchMap.get(m.id);
+                if (!u) return m;
+                const wZh = u.w ? (u.w === m.hp ? m.hpZh : u.w === m.ap ? m.apZh : m.wZh) : m.wZh;
+                return {
+                  ...m,
+                  hs: u.hs ?? m.hs,
+                  as: u.as ?? m.as,
+                  status: u.status || m.status,
+                  w: u.w ?? m.w,
+                  wZh: wZh ?? m.wZh,
+                };
+              })
+            );
+          }
+        }
       }
     } catch {
       // Keep existing loaded data if offline
@@ -67,13 +142,17 @@ export default function App() {
     }
   }, [loadMatches, matchesLoaded]);
 
+  const didInitRef = useRef(false);
   useEffect(() => {
-    fetch("./data/snooker_core.json")
-      .then((res) => res.json())
-      .then((json) => {
-        setData(json);
-        if (isLocal) syncLive();
-      });
+    if (!didInitRef.current) {
+      didInitRef.current = true;
+      fetch("./data/snooker_core.json")
+        .then((res) => res.json())
+        .then((json) => {
+          setData(json);
+          if (isLocal) syncLive();
+        });
+    }
     if (!isLocal) return undefined;
     const timer = setInterval(syncLive, 5 * 60 * 1000);
     return () => clearInterval(timer);
@@ -240,17 +319,15 @@ export default function App() {
             </button>
           </nav>
 
-          {isLocal && (
-            <button
-              className="pill-btn"
-              onClick={syncLive}
-              disabled={syncing}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
-            >
-              <RefreshCw size={14} className={syncing ? "spin" : ""} />
-              {syncing ? t.syncingBtn : t.syncBtn}
-            </button>
-          )}
+          <button
+            className="pill-btn"
+            onClick={syncLive}
+            disabled={syncing}
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
+          >
+            <RefreshCw size={14} className={syncing ? "spin" : ""} />
+            {syncing ? t.syncingBtn : t.syncBtn}
+          </button>
 
           <button
             className="pill-btn active"
