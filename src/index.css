@@ -326,6 +326,16 @@ tr.clickable-row:hover {
   font-weight: 600;
 }
 
+.badge-scheduled {
+  background: rgba(168, 191, 179, 0.12);
+  color: var(--text-muted);
+  border: 1px solid var(--border-bright);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .bar-track {
   width: 84px;
   height: 6px;

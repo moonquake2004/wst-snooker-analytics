@@ -279,7 +279,9 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                     {m.date ? ` · ${m.date}` : ""}
                   </div>
                 </div>
-                <span className={m.status === "Live" ? "badge-live" : "badge-win"}>{translateStatus(m.status)}</span>
+                <span className={m.status === "Live" ? "badge-live" : m.status === "Scheduled" ? "badge-scheduled" : "badge-win"}>
+                  {translateStatus(m.status)}
+                </span>
               </div>
             );
           })}
