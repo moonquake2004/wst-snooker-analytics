@@ -4,14 +4,17 @@ from collections import Counter
 from html import unescape
 from pathlib import Path
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
+
 WIKI_147 = Path("/tmp/wiki_147.json")
 WIKI_CENT = Path("/tmp/wiki_centuries.json")
-ZH_NAMES_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/zh_names.json")
-ALLTIME_CHAMP_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_champions.json")
-DATA_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/public/data/snooker_data.json")
+ZH_NAMES_FILE = SCRIPTS_DIR / "zh_names.json"
+ALLTIME_CHAMP_FILE = SCRIPTS_DIR / "alltime_champions.json"
+DATA_FILE = PROJECT_ROOT / "public" / "data" / "snooker_core.json"
 
-OUT_147 = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_147.json")
-OUT_CENT = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_centuries.json")
+OUT_147 = SCRIPTS_DIR / "alltime_147.json"
+OUT_CENT = SCRIPTS_DIR / "alltime_centuries.json"
 
 
 def clean_cell(raw: str) -> str:

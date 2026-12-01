@@ -1,10 +1,13 @@
 import json
+import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-DATA_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/public/data/snooker_data.json")
-OUT_FILE = Path("/Users/waterfly/gemini工作区/wst-snooker-data/raw/player_details.json")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WST_DATA = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
+DATA_FILE = PROJECT_ROOT / "public/data/snooker_core.json"
+OUT_FILE = WST_DATA / "raw/player_details.json"
 
 
 def fetch_one(pid: str) -> tuple[str, dict]:

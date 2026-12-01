@@ -1,17 +1,23 @@
 import csv
 import json
+import os
 import re
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-DATA_ROOT = Path("/Users/waterfly/gemini工作区/wst-snooker-data")
-OUT_DIR = Path("/Users/waterfly/gemini工作区/snooker-analytics/public/data")
-ZH_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/zh_names.json")
-ZH_DETAILS_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/zh_details_cache.json")
-ALLTIME_CHAMP_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_champions.json")
-ALLTIME_147_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_147.json")
-ALLTIME_CENT_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_centuries.json")
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
+DATA_ROOT = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
+OUT_DIR = PROJECT_ROOT / "public/data"
+
+ZH_FILE = SCRIPTS_DIR / "zh_names.json"
+ZH_DETAILS_FILE = SCRIPTS_DIR / "zh_details_cache.json"
+ALLTIME_CHAMP_FILE = SCRIPTS_DIR / "alltime_champions.json"
+ALLTIME_147_FILE = SCRIPTS_DIR / "alltime_147.json"
+ALLTIME_147_STATS_FILE = SCRIPTS_DIR / "alltime_147_stats.json"
+ALLTIME_CENT_FILE = SCRIPTS_DIR / "alltime_centuries.json"
+ALLTIME_PRIZE_FILE = SCRIPTS_DIR / "alltime_prize_money.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 KNOWN_TOURNAMENTS = [
@@ -158,18 +164,20 @@ def classify_highlight(desc: str) -> str:
     return "milestone"
 
 
-def find_opponent_and_score(text: str, player_name: str, sorted_names: list[str]) -> tuple[str, str]:
+def find_opponent_and_score(text: str, player_name: str, sorted_names: list[str], is_runner: bool = False) -> tuple[str, str]:
     score_match = re.search(r"\b(\d{1,2}-\d{1,2})\b", text)
     score = score_match.group(1) if score_match else ""
-    opp_patterns = [
-        r"(?:beating|defeating|victory over|final defeat of|defeat of|losing(?:\s+\d{1,2}-\d{1,2})?\s+to|lost(?:\s+\d{1,2}-\d{1,2})?\s+to|defeat to|defeat against|runner-up to)\s+([A-Z][A-Za-z'\-]+(?:\s+[A-Z][A-Za-z'\-]+){1,2})",
-    ]
-    for pat in opp_patterns:
+    loss_pat = r"(?:losing(?:\s+\d{1,2}-\d{1,2})?\s+to|lost(?:\s+\d{1,2}-\d{1,2})?\s+to|defeat to|defeat against|runner-up to)\s+([A-Z][A-Za-z'\-]+(?:\s+[A-Z][A-Za-z'\-]+){1,2})"
+    win_pat = r"(?:beating|defeating|thrashing|victory over|final defeat of|defeat of)\s+([A-Z][A-Za-z'\-]+(?:\s+[A-Z][A-Za-z'\-]+){1,2})"
+    pats = [loss_pat] if is_runner else [win_pat, loss_pat]
+    for pat in pats:
         for m in re.finditer(pat, text):
             cand = m.group(1).strip()
             for known in sorted_names:
                 if known != player_name and known in cand:
                     return known, score
+    if is_runner:
+        return "", score
     for known in sorted_names:
         if known == player_name:
             continue
@@ -195,7 +203,9 @@ def extract_finals_from_highlights(highlights: list[dict], player_name: str, pla
         sentences = re.split(r"(?<=[.!?])\s+", desc)
         for idx, sent in enumerate(sentences):
             low = sent.lower()
-            if "world amateur" in low or "q school" in low or ("semi-final" in low and "final" not in low.replace("semi-final", "")):
+            if any(skip in low for skip in ["world amateur", "q school", "having previously won", "previously won"]):
+                continue
+            if "semi-final" in low and "final" not in low.replace("semi-final", ""):
                 continue
 
             found_t = None
@@ -219,12 +229,12 @@ def extract_finals_from_highlights(highlights: list[dict], player_name: str, pla
                 if "title" not in low and "final" not in low and "retains" not in low:
                     continue
 
-            opp_en, score = find_opponent_and_score(sent, player_name, sorted_names)
+            opp_en, score = find_opponent_and_score(sent, player_name, sorted_names, is_runner=is_runner)
             if (not opp_en or not score) and idx + 1 < len(sentences):
                 next_sent = sentences[idx + 1]
                 next_low = next_sent.lower()
                 if "final" in next_low or "victory over" in next_low or "beating" in next_low:
-                    n_opp, n_score = find_opponent_and_score(next_sent, player_name, sorted_names)
+                    n_opp, n_score = find_opponent_and_score(next_sent, player_name, sorted_names, is_runner=is_runner)
                     opp_en = opp_en or n_opp
                     score = score or n_score
 
@@ -241,6 +251,7 @@ def extract_finals_from_highlights(highlights: list[dict], player_name: str, pla
                 "opponent": opp_en,
                 "opponentZh": player_zh.get(opp_en, opp_en) if opp_en else "",
                 "score": score,
+                "source": "highlight",
             })
 
     return results
@@ -313,7 +324,6 @@ def main() -> None:
             "slug": attrs.get("playerSlug") or "",
         }
 
-    # Read ALL 194 tournaments from raw/tournaments/*.json (2023-2027)
     t_raw_list = json.loads((DATA_ROOT / "raw/tournaments.json").read_text(encoding="utf-8"))
     t_meta_map = {}
     for t in t_raw_list:
@@ -331,7 +341,7 @@ def main() -> None:
 
     matches = []
     tournaments_summary = {}
-    recent_finals_by_player = {}
+    official_finals_by_player = {}
 
     def full_name(pobj: dict) -> str:
         f = pobj.get("customFirstName") or pobj.get("firstName") or ""
@@ -400,7 +410,7 @@ def main() -> None:
                         ts["winnerZh"] = player_zh.get(w, w)
                     yr = int(dt[:4]) if dt[:4].isdigit() else (ts["season"] or 2026)
                     loser = ap if w == hp else hp
-                    recent_finals_by_player.setdefault(w, []).append({
+                    official_finals_by_player.setdefault(w, []).append({
                         "year": yr,
                         "result": "title",
                         "tournament": resolved_tname,
@@ -408,8 +418,9 @@ def main() -> None:
                         "opponent": loser,
                         "opponentZh": player_zh.get(loser, loser),
                         "score": f"{max(hs, as_)}-{min(hs, as_)}",
+                        "source": "official",
                     })
-                    recent_finals_by_player.setdefault(loser, []).append({
+                    official_finals_by_player.setdefault(loser, []).append({
                         "year": yr,
                         "result": "runner_up",
                         "tournament": resolved_tname,
@@ -417,6 +428,7 @@ def main() -> None:
                         "opponent": w,
                         "opponentZh": player_zh.get(w, w),
                         "score": f"{min(hs, as_)}-{max(hs, as_)}",
+                        "source": "official",
                     })
             elif status == "Live":
                 ts["liveCount"] += 1
@@ -451,8 +463,7 @@ def main() -> None:
     live_prize = {r["playerID"]: to_num(r["prizeMoney"], int) for r in read_csv(DATA_ROOT / "processed/world_rankings_live.csv")}
     ast_by_name = {r["playerName"]: to_num(r["playerAst"], float) for r in stats_rows if r.get("playerAst")}
 
-    # Compute multi-season (2023-2027) Round Win Rates & Style Matchup Stats
-    round_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))  # player -> bucket -> [w, l]
+    round_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     style_rec = defaultdict(lambda: {"fw": 0, "fl": 0, "sw": 0, "sl": 0})
     for m in matches:
         if m["status"] != "Completed" or not m["w"]:
@@ -489,7 +500,6 @@ def main() -> None:
         r_runner_ups = max(0, r_finals - r_titles)
         last_win = cs.get("lastTournamentWin") or ""
 
-        # Extract 50+ breaks & highest break from seasonStats
         s_stats = det.get("seasonStats") or []
         fifty_plus = sum(s.get("fiftyPlusBreaks") or 0 for s in s_stats)
         highest_break = max([s.get("highestBreak") or 0 for s in s_stats] or [0])
@@ -507,15 +517,20 @@ def main() -> None:
                 "descZh": details_zh.get(desc, desc),
             })
 
-        finals_list = extract_finals_from_highlights(highlights_raw, name, player_zh)
-        existing_pairs = {(f["year"], f["tournamentZh"][:4]) for f in finals_list}
-        for rf in recent_finals_by_player.get(name, []):
-            if (rf["year"], rf["tournamentZh"][:4]) not in existing_pairs:
-                existing_pairs.add((rf["year"], rf["tournamentZh"][:4]))
-                finals_list.append(rf)
+        # Structured official 2023-2027 finals take priority over narrative highlights
+        official_list = list(official_finals_by_player.get(name, []))
+        highlight_list = extract_finals_from_highlights(highlights_raw, name, player_zh)
+        finals_list = list(official_list)
+        for hf in highlight_list:
+            dup = any(
+                of["year"] == hf["year"]
+                and (hf["tournamentZh"] in of["tournamentZh"] or of["tournamentZh"] in hf["tournamentZh"])
+                for of in finals_list
+            )
+            if not dup:
+                finals_list.append(hf)
         finals_list.sort(key=lambda x: x["year"], reverse=True)
 
-        # Round profile
         r_profile = {}
         for bk in ["R1", "R2_32", "L16", "QF", "SF", "F"]:
             rw, rl = round_rec[name][bk]
@@ -612,18 +627,18 @@ def main() -> None:
     end_of_season_list = load_ranking_board("38350b71-4a18-51cf-96a4-101f514b72ec", 128)
     bet_victor_list = load_ranking_board("0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c", 16)
     alltime_champions = json.loads(ALLTIME_CHAMP_FILE.read_text(encoding="utf-8")) if ALLTIME_CHAMP_FILE.exists() else []
-    alltime_prize_path = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_prize_money.json")
-    alltime_prize = json.loads(alltime_prize_path.read_text(encoding="utf-8")) if alltime_prize_path.exists() else []
+    alltime_prize = json.loads(ALLTIME_PRIZE_FILE.read_text(encoding="utf-8")) if ALLTIME_PRIZE_FILE.exists() else []
     alltime_147 = json.loads(ALLTIME_147_FILE.read_text(encoding="utf-8")) if ALLTIME_147_FILE.exists() else []
-    stats_147_file = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_147_stats.json")
-    stats_147 = json.loads(stats_147_file.read_text(encoding="utf-8")) if stats_147_file.exists() else {}
+    stats_147 = json.loads(ALLTIME_147_STATS_FILE.read_text(encoding="utf-8")) if ALLTIME_147_STATS_FILE.exists() else {}
     alltime_cent = json.loads(ALLTIME_CENT_FILE.read_text(encoding="utf-8")) if ALLTIME_CENT_FILE.exists() else []
 
-    bundle = {
+    completed_matches_count = sum(1 for m in matches if m["status"] == "Completed")
+
+    core_bundle = {
         "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "completedMatchesCount": completed_matches_count,
         "players": players,
         "tournaments": tournaments_list,
-        "matches": matches,
         "oneYearList": one_year_list,
         "endOfSeasonList": end_of_season_list,
         "betVictorList": bet_victor_list,
@@ -633,10 +648,13 @@ def main() -> None:
         "stats147": stats_147,
         "allTimeCenturies": alltime_cent,
     }
-    out_file = OUT_DIR / "snooker_data.json"
-    out_file.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+    core_file = OUT_DIR / "snooker_core.json"
+    matches_file = OUT_DIR / "snooker_matches.json"
+    core_file.write_text(json.dumps(core_bundle, ensure_ascii=False), encoding="utf-8")
+    matches_file.write_text(json.dumps(matches, ensure_ascii=False), encoding="utf-8")
     print(
-        f"Built {out_file} ({out_file.stat().st_size / 1024:.1f} KB): "
+        f"Built {core_file.name} ({core_file.stat().st_size / 1024:.1f} KB) + "
+        f"{matches_file.name} ({matches_file.stat().st_size / 1024:.1f} KB): "
         f"{len(players)} players, {len(tournaments_list)} tournaments, {len(matches)} matches"
     )
 

@@ -3,9 +3,11 @@ import react from "@vitejs/plugin-react";
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const REFRESH_SCRIPT = "/Users/waterfly/gemini工作区/snooker-analytics/scripts/refresh_live.py";
-const DATA_JSON = "/Users/waterfly/gemini工作区/snooker-analytics/public/data/snooker_data.json";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REFRESH_SCRIPT = path.resolve(__dirname, "scripts/refresh_live.py");
+const CORE_JSON = path.resolve(__dirname, "public/data/snooker_core.json");
 
 function wstRefreshPlugin() {
   return {
@@ -20,7 +22,7 @@ function wstRefreshPlugin() {
             return;
           }
           try {
-            const fresh = fs.readFileSync(path.resolve(DATA_JSON), "utf-8");
+            const fresh = fs.readFileSync(CORE_JSON, "utf-8");
             res.statusCode = 200;
             res.setHeader("Content-Type", "application/json");
             res.end(fresh);

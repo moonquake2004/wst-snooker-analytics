@@ -1,14 +1,17 @@
 import json
+import os
 import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
 
-WST_DATA = Path("/Users/waterfly/gemini工作区/wst-snooker-data")
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
+WST_DATA = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
 RAW_DIR = WST_DATA / "raw"
 RANKINGS_DIR = RAW_DIR / "rankings"
 TOURNAMENTS_DIR = RAW_DIR / "tournaments"
 EXPORT_SCRIPT = WST_DATA / "export_csv.py"
-BUILD_SCRIPT = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/build_data.py")
+BUILD_SCRIPT = SCRIPTS_DIR / "build_data.py"
 
 
 def fetch_json(url: str) -> dict:
@@ -26,7 +29,6 @@ def main() -> None:
     cutoff_start = (datetime.now() - timedelta(days=21)).strftime("%Y-%m-%d")
     cutoff_end = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%d")
 
-    # 1. Refresh rankings (Official, Live, Centuries, AST)
     rankings_list = json.loads((RAW_DIR / "rankings_list.json").read_text(encoding="utf-8"))
     for r in rankings_list:
         rid = r["id"]
@@ -36,7 +38,6 @@ def main() -> None:
         except Exception as exc:
             print(f"Skip ranking {rid}: {exc}", flush=True)
 
-    # 2. Refresh active/recent tournaments (within recent 21 days to +7 days)
     tournaments = json.loads((RAW_DIR / "tournaments.json").read_text(encoding="utf-8"))
     updated = 0
     for t in tournaments:
@@ -53,9 +54,8 @@ def main() -> None:
                 print(f"Skip tournament {tid}: {exc}", flush=True)
 
     print(f"[{today}] Refreshed {updated} active/recent tournaments.", flush=True)
-
-    # 3. Rebuild CSVs and frontend JSON
-    subprocess.run(["python3", str(EXPORT_SCRIPT)], check=True)
+    if EXPORT_SCRIPT.exists():
+        subprocess.run(["python3", str(EXPORT_SCRIPT)], check=True)
     subprocess.run(["python3", str(BUILD_SCRIPT)], check=True)
 
 

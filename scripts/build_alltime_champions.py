@@ -3,10 +3,13 @@ import re
 from html import unescape
 from pathlib import Path
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPTS_DIR.parent
+
 WIKI_FILE = Path("/tmp/wiki_titles.json")
-ZH_NAMES_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/zh_names.json")
-DATA_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/public/data/snooker_data.json")
-OUT_FILE = Path("/Users/waterfly/gemini工作区/snooker-analytics/scripts/alltime_champions.json")
+ZH_NAMES_FILE = SCRIPTS_DIR / "zh_names.json"
+DATA_FILE = PROJECT_ROOT / "public" / "data" / "snooker_core.json"
+OUT_FILE = SCRIPTS_DIR / "alltime_champions.json"
 
 RETIRED_ZH = {
     "Stephen Hendry": "斯蒂芬·亨德利",

@@ -6,8 +6,13 @@ import TournamentsView from "./components/TournamentsView.jsx";
 import InsightsView from "./components/InsightsView.jsx";
 import { TRANSLATIONS, formatT } from "./i18n.js";
 
+const isLocal =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+
 export default function App() {
   const [data, setData] = useState(null);
+  const [matches, setMatches] = useState([]);
   const [syncing, setSyncing] = useState(false);
   const [lang, setLang] = useState("zh");
   const [tab, setTab] = useState("rankings");
@@ -24,35 +29,49 @@ export default function App() {
   const t = TRANSLATIONS[lang];
   const pName = (p) => (lang === "zh" ? p?.nameZh || p?.name : p?.name) || "-";
 
+  const loadMatches = useCallback(async () => {
+    try {
+      const res = await fetch("./data/snooker_matches.json");
+      if (res.ok) {
+        const list = await res.json();
+        if (Array.isArray(list)) setMatches(list);
+      }
+    } catch {
+      // Keep existing matches if offline
+    }
+  }, []);
+
   const syncLive = useCallback(async () => {
+    if (!isLocal) return;
     setSyncing(true);
     try {
       const res = await fetch("/api/refresh");
       if (res.ok) {
         const fresh = await res.json();
         if (fresh?.players) setData(fresh);
+        await loadMatches();
       }
     } catch {
       // Keep existing loaded data if offline
     } finally {
       setSyncing(false);
     }
-  }, []);
+  }, [loadMatches]);
 
   useEffect(() => {
-    fetch("./data/snooker_data.json")
+    fetch("./data/snooker_core.json")
       .then((res) => res.json())
       .then((json) => {
         setData(json);
-        // Auto-sync live results in background on initial load
-        syncLive();
+        loadMatches();
+        if (isLocal) syncLive();
       });
+    if (!isLocal) return undefined;
     const timer = setInterval(syncLive, 5 * 60 * 1000);
     return () => clearInterval(timer);
-  }, [syncLive]);
+  }, [loadMatches, syncLive]);
 
   const players = data?.players || [];
-  const matches = data?.matches || [];
   const tournaments = data?.tournaments || [];
 
   const filteredPlayers = useMemo(() => {
@@ -207,15 +226,17 @@ export default function App() {
             </button>
           </nav>
 
-          <button
-            className="pill-btn"
-            onClick={syncLive}
-            disabled={syncing}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
-          >
-            <RefreshCw size={14} className={syncing ? "spin" : ""} />
-            {syncing ? t.syncingBtn : t.syncBtn}
-          </button>
+          {isLocal && (
+            <button
+              className="pill-btn"
+              onClick={syncLive}
+              disabled={syncing}
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
+            >
+              <RefreshCw size={14} className={syncing ? "spin" : ""} />
+              {syncing ? t.syncingBtn : t.syncBtn}
+            </button>
+          )}
 
           <button
             className="pill-btn active"
@@ -266,7 +287,7 @@ export default function App() {
             <span>{t.kpiCompletedMatches}</span>
             <Award size={15} color="var(--sky)" />
           </div>
-          <div className="kpi-value mono">{completedCount.toLocaleString()}</div>
+          <div className="kpi-value mono">{(data.completedMatchesCount ?? completedCount).toLocaleString()}</div>
           <div className="kpi-sub">{formatT(t.kpiTournamentsSub, { n: tournaments.length })}</div>
         </div>
       </section>

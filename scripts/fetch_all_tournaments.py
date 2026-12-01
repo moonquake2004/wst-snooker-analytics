@@ -1,9 +1,11 @@
 import json
+import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-WST_DATA = Path("/Users/waterfly/gemini工作区/wst-snooker-data")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WST_DATA = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
 RAW_DIR = WST_DATA / "raw"
 TOURNAMENTS_DIR = RAW_DIR / "tournaments"
 TOURNAMENTS_DIR.mkdir(parents=True, exist_ok=True)
