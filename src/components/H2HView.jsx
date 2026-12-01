@@ -127,7 +127,7 @@ export default function H2HView({ players, matches, playerAName, playerBName, se
               </option>
             ))}
           </select>
-          <span style={{ color: "var(--gold)", fontWeight: 700 }}>VS</span>
+          <span className="h2h-vs" style={{ color: "var(--gold)", fontWeight: 700 }}>VS</span>
           <select className="select" value={playerBName} onChange={(e) => setPlayerBName(e.target.value)} style={{ flex: 1, minWidth: 200 }}>
             {players.map((p) => (
               <option key={p.id} value={p.name}>
@@ -200,7 +200,7 @@ export default function H2HView({ players, matches, playerAName, playerBName, se
                         {hp} <span className="mono" style={{ color: "var(--gold)", margin: "0 6px" }}>{m.hs} - {m.as}</span> {ap}
                       </div>
                       <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
-                        {tname} · {m.round}
+                        {tname} · {lang === "zh" ? m.roundZh || m.round : m.round}
                       </div>
                     </div>
                     <span className="badge-win">{t.winnerPrefix}: {w}</span>

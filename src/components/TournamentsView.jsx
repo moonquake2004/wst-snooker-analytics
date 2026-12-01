@@ -200,9 +200,14 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                 style={{ fontSize: 12, padding: "6px 10px" }}
               >
                 <option value="all">{t.allRounds}</option>
-                {(activeTournament.rounds || []).map((r) => (
-                  <option key={r} value={r}>{r}</option>
-                ))}
+                {(activeTournament.rounds || []).map((r) => {
+                  const matchWithZh = matches.find((m) => m.tid === activeTournament.id && m.round === r && m.roundZh);
+                  return (
+                    <option key={r} value={r}>
+                      {lang === "zh" && matchWithZh ? matchWithZh.roundZh : r}
+                    </option>
+                  );
+                })}
               </select>
 
               {[
@@ -245,8 +250,12 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                     >
                       {hpLabel}
                     </button>
-                    <span className="mono" style={{ color: "var(--gold)", fontWeight: 700 }}>
-                      {m.hs !== null && m.as !== null ? `${m.hs} - ${m.as}` : "vs"}
+                    <span className="mono" style={{ color: m.status === "Scheduled" ? "var(--text-muted)" : "var(--gold)", fontWeight: 700 }}>
+                      {m.status === "Scheduled" || (m.status !== "Completed" && m.status !== "Live" && m.hs === 0 && m.as === 0)
+                        ? "vs"
+                        : m.hs !== null && m.as !== null
+                          ? `${m.hs} - ${m.as}`
+                          : "vs"}
                     </span>
                     <button
                       onClick={() => onSelectPlayerName(m.ap)}

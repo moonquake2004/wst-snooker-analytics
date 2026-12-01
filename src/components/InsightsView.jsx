@@ -41,6 +41,17 @@ export default function InsightsView({
     [players]
   );
 
+  // Map English player names from matches to their Chinese translations
+  const matchNameZhMap = useMemo(() => {
+    const map = {};
+    matches.forEach((m) => {
+      if (m.hp && m.hpZh && m.hpZh !== m.hp) map[m.hp] = m.hpZh;
+      if (m.ap && m.apZh && m.apZh !== m.ap) map[m.ap] = m.apZh;
+      if (m.w && m.wZh && m.wZh !== m.w) map[m.w] = m.wZh;
+    });
+    return map;
+  }, [matches]);
+
   // 2A. Decider Kings (full distance matches: hs + as === bo)
   const deciderKings = useMemo(() => {
     const rec = {};
@@ -57,13 +68,14 @@ export default function InsightsView({
       .filter((r) => r.wins + r.losses >= 4)
       .map((r) => ({
         ...r,
+        nameZh: matchNameZhMap[r.name] || r.name,
         total: r.wins + r.losses,
         rate: Math.round((r.wins / (r.wins + r.losses)) * 1000) / 10,
         player: playerMap[r.name],
       }))
       .sort((a, b) => b.rate - a.rate || b.wins - a.wins)
       .slice(0, 10);
-  }, [matches, playerMap]);
+  }, [matches, playerMap, matchNameZhMap]);
 
   // 2B. Biggest Upsets (rank gap >= 20)
   const biggestUpsets = useMemo(() => {
@@ -193,6 +205,7 @@ export default function InsightsView({
         .filter((r) => r.wins + r.losses >= minM)
         .map((r) => ({
           ...r,
+          nameZh: matchNameZhMap[r.name] || r.name,
           rate: Math.round((r.wins / (r.wins + r.losses)) * 1000) / 10,
           player: playerMap[r.name],
         }))
@@ -200,7 +213,7 @@ export default function InsightsView({
         .slice(0, 10);
 
     const ww = Object.entries(shutouts)
-      .map(([name, count]) => ({ name, count, player: playerMap[name] }))
+      .map(([name, count]) => ({ name, nameZh: matchNameZhMap[name] || name, count, player: playerMap[name] }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 10);
 
@@ -209,7 +222,7 @@ export default function InsightsView({
       shortKings: toSorted(shortRec, 8),
       whitewashLeaders: ww,
     };
-  }, [matches, playerMap]);
+  }, [matches, playerMap, matchNameZhMap]);
 
   const { vsFastTop, vsSlowTop } = useMemo(() => {
     const fast = [...players]
@@ -267,14 +280,14 @@ export default function InsightsView({
 
     const yearly = [2026, 2025, 2024, 2023].map((yr) => {
       const top3 = Object.entries(byYear[yr] || {})
-        .map(([name, wins]) => ({ name, wins, player: playerMap[name] }))
+        .map(([name, wins]) => ({ name, nameZh: matchNameZhMap[name] || name, wins, player: playerMap[name] }))
         .sort((a, b) => b.wins - a.wins)
         .slice(0, 3);
       return { year: yr, top3 };
     });
 
     return { hotFormTop: hot, yearlyDom: yearly };
-  }, [matches, playerMap]);
+  }, [matches, playerMap, matchNameZhMap]);
 
   const crucibleBubble = useMemo(
     () => endOfSeasonList.filter((r) => r.pos >= 12 && r.pos <= 20),

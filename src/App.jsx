@@ -364,16 +364,6 @@ export default function App() {
                 >
                   {t.championsModeCent}
                 </button>
-                <button
-                  className={`pill-btn ${filterMode === "champions" ? "active" : ""}`}
-                  onClick={() => {
-                    setFilterMode("champions");
-                    setSortKey("titles");
-                    setSortAsc(false);
-                  }}
-                >
-                  {t.filterChampions}
-                </button>
               </div>
             </div>
 
@@ -436,7 +426,7 @@ export default function App() {
                         {" · "}
                         {p.career?.runnerUps ?? 0}{t.colRunnerUps}
                         {" · "}
-                        {t.colTripleCrown} {p.career?.tripleCrownTitles ?? 0}
+                        <span style={{ whiteSpace: "nowrap" }}>{t.colTripleCrown} {p.career?.tripleCrownTitles ?? 0}</span>
                       </div>
                     </div>
                   </div>
@@ -656,14 +646,14 @@ export default function App() {
                   <tr>
                     <th onClick={() => handleSort("rank")}>{t.colRank}</th>
                     <th onClick={() => handleSort("name")}>{t.colPlayer}</th>
-                    <th onClick={() => handleSort("country")}>{t.colAssoc}</th>
-                    <th onClick={() => handleSort("prizeMoney")}>{t.colPrize}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("country")}>{t.colAssoc}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("prizeMoney")}>{t.colPrize}</th>
                     <th onClick={() => handleSort("titles")}>{t.colTitles}</th>
-                    <th onClick={() => handleSort("winRate")}>{t.colWinRate}</th>
-                    <th onClick={() => handleSort("wins")}>{t.colRecord}</th>
-                    <th onClick={() => handleSort("frameWinRate")}>{t.colFrameRate}</th>
-                    <th onClick={() => handleSort("centuries")}>{t.colCenturies}</th>
-                    <th onClick={() => handleSort("ast")}>{t.colAst}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("winRate")}>{t.colWinRate}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("wins")}>{t.colRecord}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("frameWinRate")}>{t.colFrameRate}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("centuries")}>{t.colCenturies}</th>
+                    <th className="hide-mobile" onClick={() => handleSort("ast")}>{t.colAst}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -680,28 +670,31 @@ export default function App() {
                             <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
                               {lang === "zh" ? p.name : p.nickname || ""}
                             </div>
+                            <div className="mobile-player-stats mono">
+                              {lang === "zh" ? p.countryZh || p.country : p.country} · £{p.prizeMoney.toLocaleString()} · {p.winRate}% · {p.centuries ?? 0} {t.colCenturies}
+                            </div>
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td className="hide-mobile">
                         <span className={`country-tag ${p.country === "CHN" ? "chn" : ""}`}>{lang === "zh" ? p.countryZh || p.country : p.country}</span>
                       </td>
-                      <td className="mono">£{p.prizeMoney.toLocaleString()}</td>
+                      <td className="mono hide-mobile">£{p.prizeMoney.toLocaleString()}</td>
                       <td className="mono" style={{ color: p.titles > 0 ? "var(--gold)" : "var(--text-muted)", fontWeight: p.titles > 0 ? 700 : 400 }}>
                         {p.titles}
                       </td>
-                      <td>
+                      <td className="hide-mobile">
                         <div className="bar-track">
                           <div className="bar-fill" style={{ width: `${Math.min(100, p.winRate)}%` }} />
                         </div>
                         <span className="mono">{p.winRate}%</span>
                       </td>
-                      <td className="mono" style={{ color: "var(--text-muted)" }}>
+                      <td className="mono hide-mobile" style={{ color: "var(--text-muted)" }}>
                         {p.wins}{t.winsShort} {p.losses}{t.lossesShort}
                       </td>
-                      <td className="mono">{p.frameWinRate}%</td>
-                      <td className="mono" style={{ color: "var(--gold)" }}>{p.centuries ?? "-"}</td>
-                      <td className="mono">{p.ast ? `${p.ast}s` : "-"}</td>
+                      <td className="mono hide-mobile">{p.frameWinRate}%</td>
+                      <td className="mono hide-mobile" style={{ color: "var(--gold)" }}>{p.centuries ?? "-"}</td>
+                      <td className="mono hide-mobile">{p.ast ? `${p.ast}s` : "-"}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -6,7 +6,7 @@
   --border: #1e3f31;
   --border-bright: #2b5945;
   --text: #f3efe6;
-  --text-muted: #9ab2a6;
+  --text-muted: #a8bfb3;
   --gold: #d4af37;
   --gold-soft: rgba(212, 175, 55, 0.14);
   --emerald: #10b981;
@@ -491,7 +491,31 @@ tr.clickable-row:hover {
   box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.2), 0 8px 20px rgba(244, 63, 94, 0.12);
 }
 
+.mobile-player-stats {
+  display: none;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .live-dot {
+    animation: none;
+  }
+}
+
 @media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+  .mobile-player-stats {
+    display: block;
+  }
+  .h2h-vs {
+    flex-basis: 100%;
+    text-align: center;
+  }
   .app-shell {
     padding: 14px 12px 48px;
   }

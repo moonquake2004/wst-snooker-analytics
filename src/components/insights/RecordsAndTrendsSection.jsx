@@ -126,7 +126,7 @@ export default function RecordsAndTrendsSection({
               <div key={item.name} className="match-item" style={{ cursor: item.player ? "pointer" : "default" }} onClick={() => item.player && onSelectPlayer(item.player)}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="mono" style={{ color: idx < 3 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>#{idx + 1}</span>
-                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : item.name}</span>
+                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : lang === "zh" ? item.nameZh || item.name : item.name}</span>
                 </div>
                 <div className="mono" style={{ fontSize: 12 }}>
                   <span className="badge-win">{item.rate}%</span>
@@ -149,7 +149,7 @@ export default function RecordsAndTrendsSection({
               <div key={item.name} className="match-item" style={{ cursor: item.player ? "pointer" : "default" }} onClick={() => item.player && onSelectPlayer(item.player)}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="mono" style={{ color: idx < 3 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>#{idx + 1}</span>
-                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : item.name}</span>
+                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : lang === "zh" ? item.nameZh || item.name : item.name}</span>
                 </div>
                 <div className="mono" style={{ fontSize: 12 }}>
                   <span className="badge-win">{item.rate}%</span>
@@ -316,7 +316,7 @@ export default function RecordsAndTrendsSection({
                       className="pill-btn"
                       style={{ cursor: item.player ? "pointer" : "default", color: i === 0 ? "var(--emerald)" : "var(--text)" }}
                     >
-                      #{i + 1} {item.player ? pName(item.player) : item.name} ({item.wins}{t.winsUnit})
+                      #{i + 1} {item.player ? pName(item.player) : lang === "zh" ? item.nameZh || item.name : item.name} ({item.wins}{t.winsUnit})
                     </span>
                   ))}
                 </div>

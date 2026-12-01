@@ -73,29 +73,66 @@ export default function StyleQuadrantSection({
               <text x={PAD.l + 10} y={H - PAD.b - 10} fill="#9ab2a6" fontSize="10">{t.quadFastVol}</text>
               <text x={W - PAD.r - 10} y={H - PAD.b - 10} textAnchor="end" fill="#9ab2a6" fontSize="10">{t.quadSlowAdj}</text>
 
-              {scatterPlayers.map((p) => {
-                const cx = xPos(p.ast);
-                const cy = yPos(p.winRate);
-                const isTop16 = p.rank <= 16;
-                const isChn = p.country === "CHN";
-                const fill = isChn ? "#f43f5e" : isTop16 ? "#d4af37" : "#10b981";
-                return (
-                  <g
-                    key={p.id}
-                    style={{ cursor: "pointer" }}
-                    onMouseEnter={() => setHoveredDot(p)}
-                    onMouseLeave={() => setHoveredDot(null)}
-                    onClick={() => onSelectPlayer(p)}
-                  >
-                    <circle cx={cx} cy={cy} r={isTop16 ? 5.5 : 3.8} fill={fill} fillOpacity={0.85} stroke="#07130e" strokeWidth="1" />
-                    {isTop16 && (
-                      <text x={cx + 7} y={cy + 3} fill="#f3efe6" fontSize="9.5" opacity={0.9}>
-                        {pName(p).split("·").pop().split(" ").pop()}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
+              {(() => {
+                // Deterministic collision avoidance for Top-16 scatter labels
+                const placed = [];
+                const getLabelPos = (cx, cy, text) => {
+                  const estW = text.length * 9 + 6;
+                  const estH = 12;
+                  const candidates = [
+                    { dx: 7, dy: 3, anchor: "start" },
+                    { dx: -7, dy: 3, anchor: "end" },
+                    { dx: 0, dy: -9, anchor: "middle" },
+                    { dx: 0, dy: 14, anchor: "middle" },
+                    { dx: 8, dy: -7, anchor: "start" },
+                    { dx: -8, dy: 12, anchor: "end" },
+                  ];
+                  for (const c of candidates) {
+                    const lx = c.anchor === "start" ? cx + c.dx : c.anchor === "end" ? cx + c.dx - estW : cx + c.dx - estW / 2;
+                    const ly = cy + c.dy - estH + 2;
+                    if (lx < PAD.l || lx + estW > W - PAD.r || ly < PAD.t || ly + estH > H - PAD.b) continue;
+                    const hit = placed.some((b) => !(lx + estW < b.x || lx > b.x + b.w || ly + estH < b.y || ly > b.y + b.h));
+                    if (!hit) {
+                      placed.push({ x: lx, y: ly, w: estW, h: estH });
+                      return c;
+                    }
+                  }
+                  return null;
+                };
+
+                return scatterPlayers.map((p) => {
+                  const cx = xPos(p.ast);
+                  const cy = yPos(p.winRate);
+                  const isTop16 = p.rank <= 16;
+                  const isChn = p.country === "CHN";
+                  const fill = isChn ? "#f43f5e" : isTop16 ? "#d4af37" : "#10b981";
+                  const shortLabel = isTop16 ? pName(p).split("·").pop().split(" ").pop() : "";
+                  const labelPos = isTop16 ? getLabelPos(cx, cy, shortLabel) : null;
+                  return (
+                    <g
+                      key={p.id}
+                      style={{ cursor: "pointer" }}
+                      onMouseEnter={() => setHoveredDot(p)}
+                      onMouseLeave={() => setHoveredDot(null)}
+                      onClick={() => onSelectPlayer(p)}
+                    >
+                      <circle cx={cx} cy={cy} r={isTop16 ? 5.5 : 3.8} fill={fill} fillOpacity={0.85} stroke="#07130e" strokeWidth="1" />
+                      {labelPos && (
+                        <text
+                          x={cx + labelPos.dx}
+                          y={cy + labelPos.dy}
+                          textAnchor={labelPos.anchor}
+                          fill="#f3efe6"
+                          fontSize="9.5"
+                          opacity={0.92}
+                        >
+                          {shortLabel}
+                        </text>
+                      )}
+                    </g>
+                  );
+                });
+              })()}
             </svg>
           </div>
 
@@ -139,7 +176,7 @@ export default function StyleQuadrantSection({
               <div key={item.name} className="match-item" style={{ cursor: item.player ? "pointer" : "default" }} onClick={() => item.player && onSelectPlayer(item.player)}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span className="mono" style={{ color: idx < 3 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>#{idx + 1}</span>
-                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : item.name}</span>
+                  <span style={{ fontWeight: 600 }}>{item.player ? pName(item.player) : lang === "zh" ? item.nameZh || item.name : item.name}</span>
                 </div>
                 <div className="mono" style={{ fontSize: 12 }}>
                   <span className="badge-win">{item.rate}%</span>

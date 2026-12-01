@@ -105,7 +105,7 @@ export default function PlayerModal({ player, matches, onClose, onCompare, lang 
               <div className="kpi-label">{t.centuriesLabel}</div>
               <div className="kpi-value mono" style={{ fontSize: 20 }}>{player.centuries ?? "-"}</div>
               {player.fiftyPlus > 0 && (
-                <div className="kpi-sub mono">{t.fiftyPlusLabel}: {player.fiftyPlus} / {player.highestBreak || "-"}</div>
+                <div className="kpi-sub mono">{t.fiftyPlusLabel}: <span style={{ whiteSpace: "nowrap" }}>{player.fiftyPlus} / {player.highestBreak || "-"}</span></div>
               )}
             </div>
             <div>
