@@ -86,7 +86,7 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
 
   return (
     <div className="tournaments-layout">
-      <div className="panel" style={{ maxHeight: "78vh", overflowY: "auto" }}>
+      <div className="panel tournaments-list-panel">
         <div className="panel-header">
           <div className="panel-title">
             <Calendar size={18} color="var(--gold)" />
@@ -145,7 +145,7 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
         </div>
       </div>
 
-      <div className="panel" style={{ maxHeight: "78vh", overflowY: "auto" }}>
+      <div className="panel tournaments-detail-panel">
         {activeTournament && (
           <div
             style={{

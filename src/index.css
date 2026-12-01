@@ -355,6 +355,12 @@ tr.clickable-row:hover {
   gap: 18px;
 }
 
+.tournaments-list-panel,
+.tournaments-detail-panel {
+  max-height: 78vh;
+  overflow-y: auto;
+}
+
 .quadrant-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) 1fr;
@@ -525,6 +531,19 @@ tr.clickable-row:hover {
   .quadrant-layout,
   .h2h-banner {
     grid-template-columns: 1fr;
+  }
+  .tournaments-list-panel {
+    max-height: 230px;
+    overflow-y: auto;
+    margin-bottom: 0;
+  }
+  .tournaments-detail-panel {
+    max-height: none;
+    overflow-y: visible;
+  }
+  .match-item {
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .modal-card {
     padding: 16px 14px;
