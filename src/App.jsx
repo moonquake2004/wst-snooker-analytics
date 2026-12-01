@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Award, BarChart3, Calendar, Globe, RefreshCw, Search, Swords, Trophy, Zap } from "lucide-react";
 import PlayerModal from "./components/PlayerModal.jsx";
 import H2HView from "./components/H2HView.jsx";
@@ -13,6 +13,8 @@ const isLocal =
 export default function App() {
   const [data, setData] = useState(null);
   const [matches, setMatches] = useState([]);
+  const [matchesLoaded, setMatchesLoaded] = useState(false);
+  const matchesLoadingRef = useRef(false);
   const [syncing, setSyncing] = useState(false);
   const [lang, setLang] = useState("zh");
   const [tab, setTab] = useState("rankings");
@@ -29,17 +31,24 @@ export default function App() {
   const t = TRANSLATIONS[lang];
   const pName = (p) => (lang === "zh" ? p?.nameZh || p?.name : p?.name) || "-";
 
-  const loadMatches = useCallback(async () => {
+  const loadMatches = useCallback(async (force = false) => {
+    if ((matchesLoaded && !force) || matchesLoadingRef.current) return;
+    matchesLoadingRef.current = true;
     try {
       const res = await fetch("./data/snooker_matches.json");
       if (res.ok) {
         const list = await res.json();
-        if (Array.isArray(list)) setMatches(list);
+        if (Array.isArray(list)) {
+          setMatches(list);
+          setMatchesLoaded(true);
+        }
       }
     } catch {
       // Keep existing matches if offline
+    } finally {
+      matchesLoadingRef.current = false;
     }
-  }, []);
+  }, [matchesLoaded]);
 
   const syncLive = useCallback(async () => {
     if (!isLocal) return;
@@ -49,27 +58,32 @@ export default function App() {
       if (res.ok) {
         const fresh = await res.json();
         if (fresh?.players) setData(fresh);
-        await loadMatches();
+        if (matchesLoaded) await loadMatches(true);
       }
     } catch {
       // Keep existing loaded data if offline
     } finally {
       setSyncing(false);
     }
-  }, [loadMatches]);
+  }, [loadMatches, matchesLoaded]);
 
   useEffect(() => {
     fetch("./data/snooker_core.json")
       .then((res) => res.json())
       .then((json) => {
         setData(json);
-        loadMatches();
         if (isLocal) syncLive();
       });
     if (!isLocal) return undefined;
     const timer = setInterval(syncLive, 5 * 60 * 1000);
     return () => clearInterval(timer);
-  }, [loadMatches, syncLive]);
+  }, [syncLive]);
+
+  useEffect(() => {
+    if (data && (tab !== "rankings" || selectedPlayer)) {
+      loadMatches();
+    }
+  }, [data, tab, selectedPlayer, loadMatches]);
 
   const players = data?.players || [];
   const tournaments = data?.tournaments || [];

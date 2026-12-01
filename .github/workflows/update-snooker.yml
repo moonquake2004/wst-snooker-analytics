@@ -38,8 +38,9 @@ jobs:
             echo "External wst-snooker-data directory not present; using committed public/data files."
           fi
 
-      - name: Install dependencies and build
+      - name: Run tests, install dependencies and build
         run: |
+          npm test
           npm ci
           npm run build
 
