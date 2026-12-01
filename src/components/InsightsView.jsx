@@ -291,10 +291,13 @@ export default function InsightsView({
     <div>
       <StyleQuadrantSection
         t={t}
+        lang={lang}
         pName={pName}
         scatterPlayers={scatterPlayers}
         fastestTop5={fastestTop5}
         slowestTop5={slowestTop5}
+        deciderKings={deciderKings}
+        biggestUpsets={biggestUpsets}
         onSelectPlayer={onSelectPlayer}
       />
       <ChinaAndStandingsSection

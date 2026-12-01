@@ -3,10 +3,13 @@ import { Flame, Gauge, ShieldAlert } from "lucide-react";
 
 export default function StyleQuadrantSection({
   t,
+  lang,
   pName,
   scatterPlayers,
   fastestTop5,
   slowestTop5,
+  deciderKings,
+  biggestUpsets,
   onSelectPlayer,
 }) {
   const [hoveredDot, setHoveredDot] = useState(null);
