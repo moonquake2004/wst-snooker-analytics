@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Flame, Gauge, ShieldAlert } from "lucide-react";
+import { formatT } from "../../i18n.js";
 
 export default function StyleQuadrantSection({
   t,
