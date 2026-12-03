@@ -2,8 +2,8 @@ name: Build and Deploy Snooker Analytics
 
 on:
   schedule:
-    # 23:00 UTC = 07:00 Beijing Time (UTC+8)
-    - cron: "0 23 * * *"
+    # 23:07 UTC = 07:07 Beijing Time (UTC+8), off-peak minute to avoid top-of-hour GitHub cron delays
+    - cron: "7 23 * * *"
   workflow_dispatch:
   push:
     branches:
