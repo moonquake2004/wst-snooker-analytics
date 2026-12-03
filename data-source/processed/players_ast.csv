@@ -1,5 +1,5 @@
 ﻿position,playerID,playerName,country,prizeMoney,centuriesCount,playerAst
-1,226c7294-655e-4925-bcde-17330ddfc438,Ronnie O'Sullivan,ENG,,,17.1
+1,226c7294-655e-4925-bcde-17330ddfc438,Ronnie O'Sullivan,ENG,,,17.2
 2,67203224-1d66-4c1e-b655-150f4f835aba,Thepchaiya Un-Nooh,THA,,,18.3
 3,d56f02ab-f2df-41ca-b9a4-24167aded141,Jack Lisowski,ENG,,,19
 4,895d376f-9f42-4e67-8a63-bc78676d0726,Zhao Xintong,CHN,,,19.9
@@ -7,26 +7,26 @@
 6,0ffdae01-5fad-40c8-8b9f-8eb3a942ecac,Hammad Miah,ENG,,,20.3
 7,8f50d1f4-7a6d-4002-bbb8-a3caa870e56c,Lan Yuhao,CHN,,,20.4
 8,cd124662-9d97-413c-9609-5051d002ab3b,Luca Brecel,BEL,,,20.5
-9,6aaddcbb-345c-474a-9069-e7757e155729,Mark Williams,WAL,,,20.6
+9,6aaddcbb-345c-474a-9069-e7757e155729,Mark Williams,WAL,,,20.8
 10,83deba83-12f0-446d-ab47-e43f5b8ab09e,Andrew Higginson,ENG,,,20.8
 11,4e9f5979-6f84-4719-8a67-7d1a24229c77,Xu Yichen,CHN,,,20.8
 12,19ce247e-1824-4f94-8fe3-c94ce4056802,Jackson Page,WAL,,,20.8
 13,b6350368-74fc-4adf-92c8-ff9126e90541,Alfie Burden,ENG,,,20.9
 14,e5f4377c-5119-4c0a-9a88-e42eb8e48677,Gary Wilson,ENG,,,20.9
 15,b614e094-3724-419a-a052-13261ace5b05,Liu Hongyu,CHN,,,21.2
-16,03fe92d3-ad85-434c-bc17-5fe02a496187,Shaun Murphy,ENG,,,21.3
+16,03fe92d3-ad85-434c-bc17-5fe02a496187,Shaun Murphy,ENG,,,21.5
 17,8954fbf2-3b42-4af9-981b-333ec1cd8b03,Robbie Williams,ENG,,,21.5
 18,5012642c-60cc-4ab3-a41b-b152370562eb,Marco Fu,HKG,,,21.6
 19,e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f,Judd Trump,ENG,,,21.6
-20,a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4,Kyren Wilson,ENG,,,21.7
-21,d935d534-e696-4292-b773-e9b8efee1ea7,Wu Yize,CHN,,,21.7
+20,d935d534-e696-4292-b773-e9b8efee1ea7,Wu Yize,CHN,,,21.7
+21,a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4,Kyren Wilson,ENG,,,21.8
 22,5d419487-e341-4301-a4f5-e493a2a78754,Ryan Day,WAL,,,21.8
 23,69df4145-0b26-4a1e-9afb-c9ae74fa3fd1,Tom Ford,ENG,,,21.9
 24,99019ac8-ad6a-4927-9f93-1935ea43ca55,Hossein Vafaei,IRN,,,21.9
 25,75baf94d-2c63-42dc-8acb-4e7a5a7bcb09,Liam Graham,SCT,,,22
-26,f4834b43-a4d4-4810-ba79-b9a288e65f96,Chang Bingyu,CHN,,,22.3
-27,0106063a-5a37-47c3-9cbf-67a891012a5e,Dylan Emery,WAL,,,22.3
-28,f3c7e0cf-7cb6-405e-9ba1-4d02716a20c3,Si Jiahui,CHN,,,22.4
+26,0106063a-5a37-47c3-9cbf-67a891012a5e,Dylan Emery,WAL,,,22.3
+27,f3c7e0cf-7cb6-405e-9ba1-4d02716a20c3,Si Jiahui,CHN,,,22.4
+28,f4834b43-a4d4-4810-ba79-b9a288e65f96,Chang Bingyu,CHN,,,22.4
 29,1c7c254d-8090-4c5a-991b-919545ac98a7,Cheung Ka Wai,HKG,,,22.6
 30,a1beeb4b-2493-476c-9682-1900eb83c2d5,Chris Wakelin,ENG,,,22.7
 31,af1c65bd-d676-4bfc-8e93-65e34adf93c7,Matthew Stevens,WAL,,,22.7
@@ -40,11 +40,11 @@
 39,c8637839-0935-4c68-8de2-6e50604e1856,Mahmoud El Hareedy,EGY,,,23.3
 40,29c6b702-22e3-4c29-a4ad-5ff541e2067c,Luo Zetao,CHN,,,23.3
 41,ac8407bc-1cbf-4642-86a3-1e3cacbaeb62,Anthony McGill,SCT,,,23.4
-42,ec561f17-e982-43b3-8807-82fc76adbe75,Barry Hawkins,ENG,,,23.5
-43,c7c75376-75ce-4e4b-ba26-d6c8a098ec9b,Oliver Lines,ENG,,,23.5
-44,3481ae79-48df-4da2-ae40-575f21b0bc12,Yao Pengcheng,CHN,,,23.6
-45,b1239913-b987-4bae-a7f6-ff4eb481f503,Elliot Slessor,ENG,,,23.6
-46,a85bdd17-6038-43c8-9cec-d492e4a8a2df,Jamie Jones,WAL,,,23.6
+42,c7c75376-75ce-4e4b-ba26-d6c8a098ec9b,Oliver Lines,ENG,,,23.5
+43,3481ae79-48df-4da2-ae40-575f21b0bc12,Yao Pengcheng,CHN,,,23.6
+44,b1239913-b987-4bae-a7f6-ff4eb481f503,Elliot Slessor,ENG,,,23.6
+45,a85bdd17-6038-43c8-9cec-d492e4a8a2df,Jamie Jones,WAL,,,23.6
+46,ec561f17-e982-43b3-8807-82fc76adbe75,Barry Hawkins,ENG,,,23.6
 47,7ada76bf-e9ae-479f-84ab-1715d8131249,Antoni Kowalski,POL,,,23.7
 48,c37aba27-5b12-4fae-8a8b-9e749c7a25f3,Mark Allen,NIR,,,23.7
 49,6812d6d7-26ac-4201-98df-5647a49b8dfb,Steven Hallworth,ENG,,,23.8
@@ -83,9 +83,9 @@
 82,8ad4ff3f-9f92-44ba-a884-6c8a8e0dcf08,Ben Woollaston,ENG,,,26.2
 83,5d606aaf-b654-4872-a240-935f3da4e951,Michal Szubarczyk,POL,,,26.3
 84,b6573d23-d3f0-4f8d-b11b-5a07d54a4ff2,Mateusz Baranowski,POL,,,26.3
-85,ba7831b4-ab75-4435-946a-c6f02e4e2d4b,Mark Selby,ENG,,,26.3
-86,75f41e09-bbd5-4cfd-89f3-fac58a6dbd28,Iulian Boiko,UKR,,,26.3
-87,a51ab643-588c-4885-a878-8fd08324953f,Michael Larkov,UKR,,,26.3
+85,75f41e09-bbd5-4cfd-89f3-fac58a6dbd28,Iulian Boiko,UKR,,,26.3
+86,a51ab643-588c-4885-a878-8fd08324953f,Michael Larkov,UKR,,,26.3
+87,ba7831b4-ab75-4435-946a-c6f02e4e2d4b,Mark Selby,ENG,,,26.4
 88,9e0b1245-cc2c-4dab-ad27-46db80701684,Lei Peifan,CHN,,,26.5
 89,c49e98bc-101d-419a-81aa-ff2caedb1734,Jordan Brown,NIR,,,26.5
 90,ad650d94-b08b-4dc5-9c5f-1653dc909127,David Grace,ENG,,,26.5
