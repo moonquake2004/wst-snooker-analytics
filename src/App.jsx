@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Award, BarChart3, Calendar, Globe, RefreshCw, Search, Swords, Trophy, Zap } from "lucide-react";
+import { Award, BarChart3, Bot, Calendar, Globe, Search, Swords, Trophy, Zap } from "lucide-react";
 import PlayerModal from "./components/PlayerModal.jsx";
 import H2HView from "./components/H2HView.jsx";
 import TournamentsView from "./components/TournamentsView.jsx";
 import InsightsView from "./components/InsightsView.jsx";
+import AiAnalystView from "./components/AiAnalystView.jsx";
+import StatusPill from "./components/StatusPill.jsx";
+import StatusTimeline from "./components/StatusTimeline.jsx";
 import { TRANSLATIONS, formatT } from "./i18n.js";
 
 const isLocal =
@@ -27,6 +30,9 @@ export default function App() {
   const [matchesLoaded, setMatchesLoaded] = useState(false);
   const matchesLoadingRef = useRef(false);
   const [syncing, setSyncing] = useState(false);
+  const [syncStatus, setSyncStatus] = useState("idle");
+  const [syncUpdatedCount, setSyncUpdatedCount] = useState(null);
+  const syncTimerRef = useRef(null);
   const [lang, setLang] = useState("zh");
   const [tab, setTab] = useState("rankings");
   const [filterMode, setFilterMode] = useState("all");
@@ -67,7 +73,13 @@ export default function App() {
   }, [data?.tournaments]);
 
   const syncLive = useCallback(async () => {
+    if (syncTimerRef.current) {
+      clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
     setSyncing(true);
+    setSyncStatus("syncing");
+    setSyncUpdatedCount(null);
     try {
       let endpoint = getRefreshEndpoint();
       const tList = tournamentsRef.current;
@@ -90,6 +102,7 @@ export default function App() {
         if (fresh?.players) {
           setData(fresh);
           if (matchesLoaded) await loadMatches(true);
+          setSyncStatus("success");
         } else if (fresh?.mode === "patch") {
           setData((prev) => {
             if (!prev) return prev;
@@ -133,10 +146,21 @@ export default function App() {
               })
             );
           }
+          setSyncUpdatedCount(fresh.matchUpdates?.length || 0);
+          setSyncStatus("success");
+        } else {
+          setSyncStatus("idle");
         }
+        syncTimerRef.current = setTimeout(() => {
+          setSyncStatus("idle");
+          setSyncUpdatedCount(null);
+        }, 4000);
+      } else {
+        setSyncStatus("error");
       }
     } catch {
       // Keep existing loaded data if offline
+      setSyncStatus("error");
     } finally {
       setSyncing(false);
     }
@@ -158,14 +182,24 @@ export default function App() {
     return () => clearInterval(timer);
   }, [syncLive]);
 
-  useEffect(() => {
-    if (data && (tab !== "rankings" || selectedPlayer)) {
-      loadMatches();
-    }
-  }, [data, tab, selectedPlayer, loadMatches]);
-
   const players = data?.players || [];
   const tournaments = data?.tournaments || [];
+
+  const ongoingTournament = useMemo(() => {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    return tournaments.find((item) => {
+      if ((item.liveCount || 0) > 0) return true;
+      if (item.winner) return false;
+      if (item.matchCount > 0 && item.completedCount >= item.matchCount) return false;
+      return Boolean(item.startDate && item.endDate && todayStr >= item.startDate && todayStr <= item.endDate);
+    });
+  }, [tournaments]);
+
+  useEffect(() => {
+    if (data && (tab !== "rankings" || selectedPlayer || ongoingTournament)) {
+      loadMatches();
+    }
+  }, [data, tab, selectedPlayer, ongoingTournament, loadMatches]);
 
   const filteredPlayers = useMemo(() => {
     let list = players.map((p) => ({
@@ -275,6 +309,33 @@ export default function App() {
     return [...players].sort((a, b) => (b.centuries || 0) - (a.centuries || 0))[0];
   }, [players]);
 
+  const ongoingLiveMatches = useMemo(() => {
+    if (!ongoingTournament || !matches.length) return [];
+    return matches
+      .filter((m) => m.tid === ongoingTournament.id && m.status === "Live")
+      .slice(0, 4);
+  }, [ongoingTournament, matches]);
+
+  const ongoingRoundTimeline = useMemo(() => {
+    if (!ongoingTournament?.rounds?.length || !matches.length) return [];
+    const tidMatches = matches.filter((m) => m.tid === ongoingTournament.id);
+    return ongoingTournament.rounds.map((r) => {
+      const rMatches = tidMatches.filter((m) => m.round === r);
+      const completed = rMatches.filter((m) => m.status === "Completed").length;
+      const live = rMatches.filter((m) => m.status === "Live").length;
+      let status = "scheduled";
+      if (live > 0 || (completed > 0 && completed < rMatches.length)) status = "live";
+      else if (rMatches.length > 0 && completed === rMatches.length) status = "completed";
+      const matchWithZh = rMatches.find((m) => m.roundZh);
+      return {
+        id: r,
+        label: lang === "zh" && matchWithZh ? matchWithZh.roundZh : r,
+        meta: rMatches.length > 0 ? `${completed}/${rMatches.length}` : undefined,
+        status,
+      };
+    });
+  }, [ongoingTournament, matches, lang]);
+
   if (!data) {
     return (
       <div className="app-shell" style={{ display: "grid", placeItems: "center", minHeight: "80vh" }}>
@@ -317,17 +378,31 @@ export default function App() {
               <BarChart3 size={15} />
               {t.tabInsights}
             </button>
+            <button className={`nav-tab ${tab === "ai" ? "active" : ""}`} onClick={() => setTab("ai")}>
+              <Bot size={15} />
+              {t.tabAi}
+            </button>
           </nav>
 
-          <button
-            className="pill-btn"
+          <StatusPill
+            state={syncing ? "syncing" : syncStatus}
+            label={
+              syncing
+                ? t.syncingBtn
+                : syncStatus === "success"
+                  ? t.syncDone
+                  : syncStatus === "error"
+                    ? t.syncError
+                    : t.syncBtn
+            }
+            meta={
+              syncStatus === "success" && syncUpdatedCount !== null
+                ? formatT(t.syncUpdatedMeta, { n: syncUpdatedCount })
+                : data.updatedAt || undefined
+            }
             onClick={syncLive}
             disabled={syncing}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 13px", color: "var(--emerald)", borderColor: "var(--emerald)" }}
-          >
-            <RefreshCw size={14} className={syncing ? "spin" : ""} />
-            {syncing ? t.syncingBtn : t.syncBtn}
-          </button>
+          />
 
           <button
             className="pill-btn active"
@@ -342,19 +417,25 @@ export default function App() {
       </header>
 
       <section className="kpi-grid">
-        <div className="kpi-card">
+        <div
+          className={`kpi-card ${players[0] ? "kpi-card--interactive" : ""}`}
+          onClick={() => players[0] && setSelectedPlayer(players[0])}
+        >
           <div className="kpi-label">
             <span>{t.kpiWorldNo1}</span>
-            <Trophy size={15} color="var(--gold)" />
+            <span className="kpi-tag">NO.1</span>
           </div>
           <div className="kpi-value">{pName(players[0])}</div>
           <div className="kpi-sub mono">£{(players[0]?.prizeMoney || 0).toLocaleString()}</div>
         </div>
 
-        <div className="kpi-card">
+        <div
+          className={`kpi-card ${topWinRatePlayer ? "kpi-card--interactive" : ""}`}
+          onClick={() => topWinRatePlayer && setSelectedPlayer(topWinRatePlayer)}
+        >
           <div className="kpi-label">
             <span>{t.kpiWinRateKing}</span>
-            <BarChart3 size={15} color="var(--emerald)" />
+            <span className="kpi-tag">WIN%</span>
           </div>
           <div className="kpi-value">{pName(topWinRatePlayer)}</div>
           <div className="kpi-sub mono">
@@ -362,10 +443,13 @@ export default function App() {
           </div>
         </div>
 
-        <div className="kpi-card">
+        <div
+          className={`kpi-card ${topCenturyPlayer ? "kpi-card--interactive" : ""}`}
+          onClick={() => topCenturyPlayer && setSelectedPlayer(topCenturyPlayer)}
+        >
           <div className="kpi-label">
             <span>{t.kpiCenturyKing}</span>
-            <Zap size={15} color="var(--gold)" />
+            <span className="kpi-tag">100S</span>
           </div>
           <div className="kpi-value">{pName(topCenturyPlayer)}</div>
           <div className="kpi-sub mono">
@@ -373,10 +457,10 @@ export default function App() {
           </div>
         </div>
 
-        <div className="kpi-card">
+        <div className="kpi-card kpi-card--interactive" onClick={() => setTab("tournaments")}>
           <div className="kpi-label">
             <span>{t.kpiCompletedMatches}</span>
-            <Award size={15} color="var(--sky)" />
+            <span className="kpi-tag">WST</span>
           </div>
           <div className="kpi-value mono">{(data.completedMatchesCount ?? completedCount).toLocaleString()}</div>
           <div className="kpi-sub">{formatT(t.kpiTournamentsSub, { n: tournaments.length })}</div>
@@ -385,6 +469,50 @@ export default function App() {
 
       {tab === "rankings" && (
         <>
+          {ongoingTournament && (
+            <section className="live-pulse-banner">
+              <div className="live-pulse-top">
+                <div className="live-pulse-title">
+                  <StatusPill
+                    state="live"
+                    size="sm"
+                    label={t.ongoingBadge}
+                    meta={`${ongoingTournament.completedCount}/${ongoingTournament.matchCount}`}
+                  />
+                  <span>{lang === "zh" ? ongoingTournament.nameZh || ongoingTournament.name : ongoingTournament.name}</span>
+                  {ongoingTournament.startDate && (
+                    <span className="mono" style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 400 }}>
+                      {ongoingTournament.startDate}
+                      {ongoingTournament.endDate && ongoingTournament.endDate !== ongoingTournament.startDate
+                        ? ` ~ ${ongoingTournament.endDate}`
+                        : ""}
+                    </span>
+                  )}
+                </div>
+                <button className="pill-btn active" onClick={() => setTab("tournaments")}>
+                  {t.liveBannerAction} →
+                </button>
+              </div>
+
+              {ongoingLiveMatches.length > 0 && (
+                <div className="live-pulse-matches">
+                  {ongoingLiveMatches.map((m) => (
+                    <div key={m.id} className="live-match-chip">
+                      <span>{lang === "zh" ? m.hpZh || m.hp : m.hp}</span>
+                      <span className="live-match-score mono">
+                        {m.hs ?? 0} - {m.as ?? 0}
+                      </span>
+                      <span>{lang === "zh" ? m.apZh || m.ap : m.ap}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {ongoingRoundTimeline.length > 0 && (
+                <StatusTimeline items={ongoingRoundTimeline} onSelectItem={() => setTab("tournaments")} />
+              )}
+            </section>
+          )}
           <section className="panel">
             <div className="panel-header" style={{ marginBottom: 12 }}>
               <div>
@@ -811,6 +939,15 @@ export default function App() {
           betVictorList={data?.betVictorList || []}
           stats147={data?.stats147 || {}}
           onSelectPlayer={setSelectedPlayer}
+          lang={lang}
+        />
+      )}
+
+      {tab === "ai" && (
+        <AiAnalystView
+          players={players}
+          matches={matches}
+          onSelectPlayerName={openPlayerByName}
           lang={lang}
         />
       )}

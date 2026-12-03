@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Award, Calendar, Clock, MapPin } from "lucide-react";
 import { TRANSLATIONS, formatT } from "../i18n.js";
+import StatusPill from "./StatusPill.jsx";
+import StatusTimeline from "./StatusTimeline.jsx";
 
 function isTournamentOngoing(item, todayStr) {
   if (!item) return false;
@@ -84,6 +86,29 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
 
   const activeOngoing = isTournamentOngoing(activeTournament, todayStr);
 
+  const roundTimelineItems = useMemo(() => {
+    if (!activeTournament?.rounds?.length) return [];
+    const tidMatches = matches.filter((m) => m.tid === activeTournament.id);
+    return activeTournament.rounds.map((r) => {
+      const rMatches = tidMatches.filter((m) => m.round === r);
+      const completed = rMatches.filter((m) => m.status === "Completed").length;
+      const live = rMatches.filter((m) => m.status === "Live").length;
+      let status = "scheduled";
+      if (live > 0 || (completed > 0 && completed < rMatches.length)) {
+        status = "live";
+      } else if (rMatches.length > 0 && completed === rMatches.length) {
+        status = "completed";
+      }
+      const matchWithZh = rMatches.find((m) => m.roundZh);
+      return {
+        id: r,
+        label: lang === "zh" && matchWithZh ? matchWithZh.roundZh : r,
+        meta: rMatches.length > 0 ? `${completed}/${rMatches.length}` : undefined,
+        status,
+      };
+    });
+  }, [activeTournament, matches, lang]);
+
   return (
     <div className="tournaments-layout">
       <div className="panel tournaments-list-panel">
@@ -120,10 +145,12 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <div style={{ fontWeight: 600, fontSize: 13 }}>{tLabel(item)}</div>
                   {ongoing && (
-                    <span className="badge-live" style={{ display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
-                      <span className="live-dot" />
-                      {t.ongoingBadge}
-                    </span>
+                    <StatusPill
+                      state="live"
+                      size="sm"
+                      label={t.ongoingBadge}
+                      meta={item.liveCount > 0 ? `${item.liveCount} ${t.liveUnit}` : undefined}
+                    />
                   )}
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--text-muted)", marginTop: 4, gap: 8 }}>
@@ -133,10 +160,12 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                     {item.liveCount > 0 ? ` · ${item.liveCount} ${t.liveUnit}` : ""}
                   </span>
                 </div>
-                {(item.city || item.winner) && (
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--gold)", marginTop: 3 }}>
+                {(item.city || item.winner || item.prize) && (
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--gold)", marginTop: 3, gap: 8 }}>
                     <span>{[item.city, item.country].filter(Boolean).join(", ")}</span>
-                    {item.winner && <span>🏆 {wLabel(item)}</span>}
+                    <span className="mono">
+                      {item.winner ? `🏆 ${wLabel(item)}` : item.prize?.total ? `£${item.prize.total.toLocaleString()}` : ""}
+                    </span>
                   </div>
                 )}
               </div>
@@ -159,10 +188,12 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 4 }}>
               <div className="panel-title">{tLabel(activeTournament)}</div>
               {activeOngoing && (
-                <span className="badge-live" style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                  <span className="live-dot" />
-                  {t.ongoingBadge}
-                </span>
+                <StatusPill
+                  state="live"
+                  size="sm"
+                  label={t.ongoingBadge}
+                  meta={`${activeTournament.completedCount}/${activeTournament.matchCount}`}
+                />
               )}
             </div>
             {lang === "zh" && activeTournament.nameZh && activeTournament.nameZh !== activeTournament.name && (
@@ -191,6 +222,34 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                 </span>
               )}
             </div>
+
+            {activeTournament.prize && (
+              <div className="tournament-prize-strip">
+                <div className="tournament-prize-item">
+                  <span className="tournament-prize-label">{t.tournamentPrizeTotal}</span>
+                  <span className="tournament-prize-val mono">£{activeTournament.prize.total.toLocaleString()}</span>
+                </div>
+                <div className="tournament-prize-item">
+                  <span className="tournament-prize-label">{t.tournamentPrizeWinner}</span>
+                  <span className="tournament-prize-val mono" style={{ color: "var(--gold)" }}>
+                    £{activeTournament.prize.winner.toLocaleString()}
+                  </span>
+                </div>
+                <div className="tournament-prize-item">
+                  <span className="tournament-prize-label">{t.tournamentPrizeRunnerUp}</span>
+                  <span className="tournament-prize-val mono" style={{ color: "var(--emerald)" }}>
+                    £{activeTournament.prize.runnerUp.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <StatusTimeline
+              title={t.roundTimelineTitle}
+              items={roundTimelineItems}
+              activeId={roundFilter === "all" ? null : roundFilter}
+              onSelectItem={(id) => setRoundFilter((prev) => (prev === id ? "all" : id))}
+            />
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12, alignItems: "center" }}>
               <select
@@ -279,9 +338,11 @@ export default function TournamentsView({ tournaments, matches, onSelectPlayerNa
                     {m.date ? ` · ${m.date}` : ""}
                   </div>
                 </div>
-                <span className={m.status === "Live" ? "badge-live" : m.status === "Scheduled" ? "badge-scheduled" : "badge-win"}>
-                  {translateStatus(m.status)}
-                </span>
+                <StatusPill
+                  size="sm"
+                  state={m.status === "Live" ? "live" : m.status === "Scheduled" ? "scheduled" : "success"}
+                  label={translateStatus(m.status)}
+                />
               </div>
             );
           })}

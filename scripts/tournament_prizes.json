@@ -1,0 +1,177 @@
+{
+  "currency": "GBP",
+  "rules": [
+    {
+      "match": ["world championship"],
+      "exclude": ["qualifiers"],
+      "total": 2395000,
+      "winner": 500000,
+      "runnerUp": 200000
+    },
+    {
+      "match": ["saudi arabia snooker masters"],
+      "exclude": ["qualifiers"],
+      "total": 2302000,
+      "winner": 500000,
+      "runnerUp": 200000
+    },
+    {
+      "match": ["uk championship"],
+      "exclude": ["qualifiers"],
+      "minYear": 2026,
+      "total": 1502500,
+      "winner": 312500,
+      "runnerUp": 125000
+    },
+    {
+      "match": ["uk championship"],
+      "exclude": ["qualifiers"],
+      "maxYear": 2025,
+      "total": 1205000,
+      "winner": 250000,
+      "runnerUp": 100000
+    },
+    {
+      "match": ["masters"],
+      "exclude": ["german", "shanghai", "saudi", "european", "qualifiers"],
+      "minYear": 2025,
+      "total": 1015000,
+      "winner": 350000,
+      "runnerUp": 140000
+    },
+    {
+      "match": ["masters"],
+      "exclude": ["german", "shanghai", "saudi", "european", "qualifiers"],
+      "maxYear": 2024,
+      "total": 725000,
+      "winner": 250000,
+      "runnerUp": 100000
+    },
+    {
+      "match": ["shanghai masters"],
+      "exclude": ["qualifiers"],
+      "total": 825000,
+      "winner": 210000,
+      "runnerUp": 105000
+    },
+    {
+      "match": ["xi'an grand prix", "xian grand prix"],
+      "exclude": ["qualifiers"],
+      "total": 850000,
+      "winner": 177000,
+      "runnerUp": 76000
+    },
+    {
+      "match": ["international championship"],
+      "exclude": ["qualifiers"],
+      "total": 825000,
+      "winner": 175000,
+      "runnerUp": 75000
+    },
+    {
+      "match": ["world open"],
+      "exclude": ["qualifiers"],
+      "total": 825000,
+      "winner": 175000,
+      "runnerUp": 75000
+    },
+    {
+      "match": ["riyadh season"],
+      "exclude": ["qualifiers"],
+      "total": 785000,
+      "winner": 250000,
+      "runnerUp": 125000
+    },
+    {
+      "match": ["wuhan open"],
+      "exclude": ["qualifiers"],
+      "total": 700000,
+      "winner": 140000,
+      "runnerUp": 63000
+    },
+    {
+      "match": ["world grand prix"],
+      "exclude": ["qualifiers"],
+      "minYear": 2025,
+      "total": 700000,
+      "winner": 180000,
+      "runnerUp": 80000
+    },
+    {
+      "match": ["world grand prix"],
+      "exclude": ["qualifiers"],
+      "maxYear": 2024,
+      "total": 380000,
+      "winner": 100000,
+      "runnerUp": 40000
+    },
+    {
+      "match": ["players championship"],
+      "exclude": ["qualifiers"],
+      "minYear": 2025,
+      "total": 500000,
+      "winner": 150000,
+      "runnerUp": 70000
+    },
+    {
+      "match": ["players championship"],
+      "exclude": ["qualifiers"],
+      "maxYear": 2024,
+      "total": 385000,
+      "winner": 125000,
+      "runnerUp": 50000
+    },
+    {
+      "match": ["tour championship"],
+      "exclude": ["qualifiers"],
+      "total": 500000,
+      "winner": 150000,
+      "runnerUp": 60000
+    },
+    {
+      "match": ["champion of champions"],
+      "exclude": ["qualifiers"],
+      "total": 440000,
+      "winner": 150000,
+      "runnerUp": 60000
+    },
+    {
+      "match": ["british open"],
+      "exclude": ["qualifiers"],
+      "total": 502000,
+      "winner": 100000,
+      "runnerUp": 45000
+    },
+    {
+      "match": ["english open", "scottish open", "welsh open", "northern ireland open", "german masters"],
+      "exclude": ["qualifiers"],
+      "minYear": 2024,
+      "total": 550400,
+      "winner": 100000,
+      "runnerUp": 45000
+    },
+    {
+      "match": ["english open", "scottish open", "welsh open", "northern ireland open", "german masters"],
+      "exclude": ["qualifiers"],
+      "maxYear": 2023,
+      "total": 427000,
+      "winner": 80000,
+      "runnerUp": 35000
+    },
+    {
+      "match": ["shoot out"],
+      "exclude": ["qualifiers"],
+      "total": 171000,
+      "winner": 50000,
+      "runnerUp": 20000
+    },
+    {
+      "match": ["championship league"],
+      "includeAll": ["stage three"],
+      "exclude": ["invitational", "qualifiers"],
+      "total": 328000,
+      "winner": 33000,
+      "runnerUp": 23000
+    }
+  ]
+}

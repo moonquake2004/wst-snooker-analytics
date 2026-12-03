@@ -306,6 +306,36 @@ def main() -> None:
     round_zh = zh_data.get("rounds", {})
     details_zh = json.loads(ZH_DETAILS_FILE.read_text(encoding="utf-8")) if ZH_DETAILS_FILE.exists() else {}
 
+    prizes_path = Path(__file__).resolve().parent / "tournament_prizes.json"
+    prize_rules = json.loads(prizes_path.read_text(encoding="utf-8")).get("rules", []) if prizes_path.exists() else []
+
+    def resolve_tournament_prize(name: str, season: int, start_date: str) -> dict | None:
+        if not name or not prize_rules:
+            return None
+        lower = name.lower()
+        if "qualifiers" in lower or "q school" in lower or "q tour" in lower:
+            return None
+        year_match = re.search(r"(20\d{2})", name) or re.search(r"^(20\d{2})", start_date or "")
+        year = int(year_match.group(1)) if year_match else int(season or 2026)
+        for rule in prize_rules:
+            if not any(kw in lower for kw in rule.get("match", [])):
+                continue
+            if any(ex in lower for ex in rule.get("exclude", [])):
+                continue
+            if rule.get("includeAll") and not all(req in lower for req in rule["includeAll"]):
+                continue
+            if rule.get("minYear") and year < rule["minYear"]:
+                continue
+            if rule.get("maxYear") and year > rule["maxYear"]:
+                continue
+            return {
+                "total": rule["total"],
+                "winner": rule["winner"],
+                "runnerUp": rule["runnerUp"],
+                "currency": "GBP",
+            }
+        return None
+
     details_path = DATA_ROOT / "raw/player_details.json"
     player_details = json.loads(details_path.read_text(encoding="utf-8")) if details_path.exists() else {}
 
@@ -359,18 +389,22 @@ def main() -> None:
 
         if tid not in tournaments_summary:
             winner_en = meta.get("winner") or ta.get("winner") or ""
+            t_season = meta.get("season") or ta.get("season") or 2026
+            t_start = meta.get("startDate") or ta.get("startDate") or ""
+            t_prize = resolve_tournament_prize(resolved_tname, t_season, t_start)
             tournaments_summary[tid] = {
                 "id": tid,
                 "name": resolved_tname,
                 "nameZh": t_zh,
-                "season": meta.get("season") or ta.get("season") or 2026,
-                "startDate": meta.get("startDate") or ta.get("startDate") or "",
+                "season": t_season,
+                "startDate": t_start,
                 "endDate": meta.get("endDate") or ta.get("endDate") or "",
                 "city": meta.get("city") or ta.get("city") or "",
                 "country": meta.get("country") or ta.get("country") or "",
                 "venue": meta.get("venue") or ta.get("venue") or "",
                 "winner": winner_en,
                 "winnerZh": player_zh.get(winner_en, winner_en) if winner_en else "",
+                "prize": t_prize,
                 "matchCount": 0,
                 "completedCount": 0,
                 "liveCount": 0,
