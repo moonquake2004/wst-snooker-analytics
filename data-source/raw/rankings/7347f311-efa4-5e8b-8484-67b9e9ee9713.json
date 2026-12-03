@@ -88,7 +88,7 @@
         "position": 4,
         "prizeMoney": null,
         "centuriesCount": null,
-        "playerAst": 19.9,
+        "playerAst": 20.1,
         "top4Additional": false,
         "twoYearCardSafe": false,
         "top64Secured": false
@@ -493,7 +493,7 @@
         "position": 19,
         "prizeMoney": null,
         "centuriesCount": null,
-        "playerAst": 21.6,
+        "playerAst": 21.7,
         "top4Additional": false,
         "twoYearCardSafe": false,
         "top64Secured": false
@@ -1006,7 +1006,7 @@
         "position": 38,
         "prizeMoney": null,
         "centuriesCount": null,
-        "playerAst": 23.3,
+        "playerAst": 23.2,
         "top4Additional": false,
         "twoYearCardSafe": false,
         "top64Secured": false
@@ -3269,7 +3269,7 @@
     },
     {
       "type": "ranking-position",
-      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
+      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:c2809815-3bd0-41fa-b727-458e22c98070",
       "attributes": {
         "position": 122,
         "prizeMoney": null,
@@ -3283,7 +3283,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190"
+            "id": "c2809815-3bd0-41fa-b727-458e22c98070"
           }
         },
         "ranking": {
@@ -3296,7 +3296,7 @@
     },
     {
       "type": "ranking-position",
-      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:c2809815-3bd0-41fa-b727-458e22c98070",
+      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
       "attributes": {
         "position": 123,
         "prizeMoney": null,
@@ -3310,7 +3310,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "c2809815-3bd0-41fa-b727-458e22c98070"
+            "id": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190"
           }
         },
         "ranking": {
@@ -7817,42 +7817,6 @@
     },
     {
       "type": "participant",
-      "id": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
-      "attributes": {
-        "firstName": "Mitchell",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Mann",
-        "customSurname": null,
-        "nickname": null,
-        "customNickname": null,
-        "playerSlug": "mitchell-mann",
-        "dob": "1991-12-26",
-        "customDob": null,
-        "country": "ENG",
-        "countryCode": "gb-eng",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2014,
-        "customTurnedPro": 2014,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
-          "profile": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
-          "appProfile": null,
-          "leftSide": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
-          "rightSide": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/65ce7fa9-bccd-4ac5-a07f-cb02c6759190"
-      }
-    },
-    {
-      "type": "participant",
       "id": "c2809815-3bd0-41fa-b727-458e22c98070",
       "attributes": {
         "firstName": "Joe",
@@ -7885,6 +7849,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c2809815-3bd0-41fa-b727-458e22c98070"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
+      "attributes": {
+        "firstName": "Mitchell",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Mann",
+        "customSurname": null,
+        "nickname": null,
+        "customNickname": null,
+        "playerSlug": "mitchell-mann",
+        "dob": "1991-12-26",
+        "customDob": null,
+        "country": "ENG",
+        "countryCode": "gb-eng",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2014,
+        "customTurnedPro": 2014,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
+          "profile": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
+          "appProfile": null,
+          "leftSide": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
+          "rightSide": "1cafa080-6fe2-11f1-b9de-b3ad8a1f48e9.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/65ce7fa9-bccd-4ac5-a07f-cb02c6759190"
       }
     },
     {
