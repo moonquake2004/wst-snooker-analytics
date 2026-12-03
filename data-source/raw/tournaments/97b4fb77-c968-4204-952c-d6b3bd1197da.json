@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "97b4fb77-c968-4204-952c-d6b3bd1197da",
+    "attributes": {
+      "tournamentID": "97b4fb77-c968-4204-952c-d6b3bd1197da",
+      "name": "World Grand Prix 2027",
+      "season": 2026,
+      "startDate": "2027-02-16",
+      "endDate": "2027-02-21",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Hong Kong",
+      "country": "Hong Kong",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "1d0218b0-7ad7-11f1-95e7-f3b63a2a5636.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "/worldgrandprix",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "World Grand Prix 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

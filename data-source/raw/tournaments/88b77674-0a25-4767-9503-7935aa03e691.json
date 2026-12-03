@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "88b77674-0a25-4767-9503-7935aa03e691",
+    "attributes": {
+      "tournamentID": "88b77674-0a25-4767-9503-7935aa03e691",
+      "name": "Snooker Club Podcast – Live from The Crucible Theatre  ",
+      "season": 2023,
+      "startDate": "2024-04-19",
+      "endDate": "2024-04-19",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Sheffield",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/snooker-club-live-crucible-2024",
+      "tournamentListingImage": "4dd3d8c0-ec1d-11ee-8dba-eb2dd630039f.jpg",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": "json",
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Snooker Club Podcast – Live from The Crucible Theatre  ",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

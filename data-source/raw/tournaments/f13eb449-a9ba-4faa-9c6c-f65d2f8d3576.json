@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "f13eb449-a9ba-4faa-9c6c-f65d2f8d3576",
+    "attributes": {
+      "tournamentID": "f13eb449-a9ba-4faa-9c6c-f65d2f8d3576",
+      "name": "BetVictor Northern Ireland Open 2027",
+      "season": 2027,
+      "startDate": "2027-10-03",
+      "endDate": "2027-10-10",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Belfast",
+      "country": "Northern Ireland",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/northern-ireland-2027-tickets",
+      "tournamentListingImage": "61d5fb60-ced7-11f1-8b8b-af741d727556.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "BetVictor Northern Ireland Open 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

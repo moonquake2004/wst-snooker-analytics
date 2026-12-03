@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "e9d4366b-b5aa-476e-b302-adafddb9ff91",
+    "attributes": {
+      "tournamentID": "e9d4366b-b5aa-476e-b302-adafddb9ff91",
+      "name": "World Championship 2027",
+      "season": 2026,
+      "startDate": "2027-04-17",
+      "endDate": "2027-05-03",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Sheffield",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/world-championship-2027",
+      "tournamentListingImage": "6d69cc30-504d-11f1-a1a1-c3507428e0f9.png",
+      "winner": null,
+      "tournamentLogo": "5169edd0-05a7-11f1-a1f9-c31b1a1c8b16.png",
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "/worldchampionship",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": "https://www.wst.tv/news/2025/september/08/fixtures/",
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "World Championship 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

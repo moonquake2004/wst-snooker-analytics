@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "a1d3e34d-456a-45d1-980e-3e9f01e1b24d",
+    "attributes": {
+      "tournamentID": "a1d3e34d-456a-45d1-980e-3e9f01e1b24d",
+      "name": "World Championship 2027 Qualifiers",
+      "season": 2026,
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-14",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Sheffield",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "53b5ac40-074c-11f1-ba5b-dd2ffe0e132d.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "World Championship 2027 Qualifiers",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

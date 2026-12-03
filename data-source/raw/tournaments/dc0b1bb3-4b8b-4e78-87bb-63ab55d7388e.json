@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "dc0b1bb3-4b8b-4e78-87bb-63ab55d7388e",
+    "attributes": {
+      "tournamentID": "dc0b1bb3-4b8b-4e78-87bb-63ab55d7388e",
+      "name": "UK Championship 2027",
+      "season": 2027,
+      "startDate": "2027-11-20",
+      "endDate": "2027-11-28",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "York",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/uk-championship-2027/",
+      "tournamentListingImage": null,
+      "winner": null,
+      "tournamentLogo": "86e955a0-d76a-11f1-bf2d-b9c1dc0dac1c.png",
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "UK Championship 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

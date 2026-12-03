@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "e177a31a-c893-488c-8367-10849a93388d",
+    "attributes": {
+      "tournamentID": "e177a31a-c893-488c-8367-10849a93388d",
+      "name": "Johnstone's Paint Masters 2027",
+      "season": 2026,
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-17",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "London",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/masters-tickets-2027",
+      "tournamentListingImage": "5671b2f0-f77d-11f0-b00f-098e0d179297.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "/themasters",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Johnstone's Paint Masters 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "f4c847db-9879-419b-8874-078a3ff947fc",
+    "attributes": {
+      "tournamentID": "f4c847db-9879-419b-8874-078a3ff947fc",
+      "name": "BetVictor Welsh Open 2027",
+      "season": 2026,
+      "startDate": "2027-02-08",
+      "endDate": "2027-02-14",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Llandudno",
+      "country": "Wales",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/welsh-open-2027",
+      "tournamentListingImage": "f8903230-1ecb-11f1-980f-997112d71706.jpg",
+      "winner": null,
+      "tournamentLogo": "f8903230-1ecb-11f1-980f-997112d71706.jpg",
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "https://www.wst.tv/welshopen/",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "BetVictor Welsh Open 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

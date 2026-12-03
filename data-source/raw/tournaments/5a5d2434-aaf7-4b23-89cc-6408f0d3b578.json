@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "5a5d2434-aaf7-4b23-89cc-6408f0d3b578",
+    "attributes": {
+      "tournamentID": "5a5d2434-aaf7-4b23-89cc-6408f0d3b578",
+      "name": "Asia & Oceania Q School 2025",
+      "season": 2024,
+      "startDate": "2025-05-13",
+      "endDate": "2025-05-24",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Bangkok",
+      "country": "Thailand ",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "98e93790-29d1-11f0-91a4-05e4319cd4f9.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "https://www.wst.tv/news/2025/march/23/asia-oceania-q-school-2025-/",
+      "published": true,
+      "drawContentType": "json",
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Asia & Oceania Q School 2025",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

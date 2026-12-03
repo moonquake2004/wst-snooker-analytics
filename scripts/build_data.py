@@ -8,7 +8,8 @@ from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPTS_DIR.parent
-DATA_ROOT = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
+DEFAULT_DATA_ROOT = PROJECT_ROOT / "data-source" if (PROJECT_ROOT / "data-source").exists() else PROJECT_ROOT.parent / "wst-snooker-data"
+DATA_ROOT = Path(os.environ.get("WST_DATA_DIR", DEFAULT_DATA_ROOT))
 OUT_DIR = PROJECT_ROOT / "public/data"
 
 ZH_FILE = SCRIPTS_DIR / "zh_names.json"

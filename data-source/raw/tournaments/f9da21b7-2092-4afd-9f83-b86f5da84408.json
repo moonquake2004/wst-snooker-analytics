@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "f9da21b7-2092-4afd-9f83-b86f5da84408",
+    "attributes": {
+      "tournamentID": "f9da21b7-2092-4afd-9f83-b86f5da84408",
+      "name": "World Open 2027",
+      "season": 2026,
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-21",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Yushan, Jiangxi Province",
+      "country": "China ",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "1cf34ba0-7ad7-11f1-a8df-4797622d8c10.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "/worldopen",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "World Open 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

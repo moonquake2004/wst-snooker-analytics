@@ -1,0 +1,73 @@
+=== WST 斯诺克 2026+ 赛季数据分析报告 ===
+总比赛记录: 2685 场
+已完赛有效场次: 2558 场
+涵盖赛事数: 48 站
+
+--- 1. 2026+ 胜率榜 Top 15 (至少 15 场完赛) ---
+# 5 Judd Trump             胜率  73.6% (39胜14负) | 局胜率  62.3%
+# 8 Kyren Wilson           胜率  73.0% (46胜17负) | 局胜率  56.7%
+#16 Chang Bingyu           胜率  71.7% (33胜13负) | 局胜率  61.1%
+# 1 Zhao Xintong           胜率  71.1% (54胜21负) | 局胜率  59.3%
+# 4 Mark Selby             胜率  66.7% (40胜20负) | 局胜率  57.2%
+#77 Liam Davies            胜率  66.7% (30胜15负) | 局胜率  56.6%
+# 6 John Higgins           胜率  65.9% (29胜15负) | 局胜率  53.4%
+# 2 Wu Yize                胜率  65.7% (46胜24负) | 局胜率  55.6%
+#45 Fan Zhengyi            胜率  65.0% (26胜12负) | 局胜率  57.4%
+#37 Anthony McGill         胜率  64.7% (22胜12负) | 局胜率  55.0%
+#60 Liam Highfield         胜率  63.4% (26胜15负) | 局胜率  58.5%
+#61 Jiang Jun              胜率  62.9% (22胜13负) | 局胜率  56.7%
+#63 Sam Craigie            胜率  62.9% (22胜13负) | 局胜率  55.3%
+# 7 Shaun Murphy           胜率  62.2% (28胜17负) | 局胜率  56.6%
+#13 Ronnie O'Sullivan      胜率  61.5% (16胜10负) | 局胜率  58.0%
+
+--- 2. 中国军团 (CHN) 现役排名前 15 表现 ---
+#  1 Zhao Xintong       奖金 £1,287,550 | 战绩 54胜21负 (71.1%)     | 破百  30 | AST 19.9s
+#  2 Wu Yize            奖金 £1,238,900 | 战绩 46胜24负 (65.7%)     | 破百  25 | AST 21.7s
+# 14 Xiao Guodong       奖金 £  470,900 | 战绩 31胜29负 (51.7%)     | 破百   6 | AST 25.7s
+# 16 Chang Bingyu       奖金 £  383,200 | 战绩 33胜13负 (71.7%)     | 破百  36 | AST 22.3s
+# 18 Zhou Yuelong       奖金 £  358,700 | 战绩 28胜17负 (60.9%)     | 破百  19 | AST 26.8s
+# 21 Zhang Anda         奖金 £  338,000 | 战绩 40胜27负 (57.1%)     | 破百  23 | AST 25.5s
+# 23 Ding Junhui        奖金 £  326,850 | 战绩 15胜11负 (57.7%)     | 破百  15 | AST 23.4s
+# 25 Si Jiahui          奖金 £  297,500 | 战绩 24胜22负 (50.0%)     | 破百  11 | AST 22.4s
+# 26 Yuan Sijun         奖金 £  289,800 | 战绩 22胜16负 (56.4%)     | 破百  13 | AST 26.1s
+# 27 Lei Peifan         奖金 £  275,050 | 战绩 12胜19负 (34.3%)     | 破百   4 | AST 26.5s
+# 29 Pang Junxu         奖金 £  255,750 | 战绩 21胜20负 (46.7%)     | 破百  13 | AST 26.6s
+# 45 Fan Zhengyi        奖金 £  162,100 | 战绩 26胜12负 (65.0%)     | 破百  12 | AST 22.9s
+# 46 Xu Si              奖金 £  161,800 | 战绩 21胜18负 (50.0%)     | 破百   9 | AST 28.4s
+# 49 He Guoqiang        奖金 £  151,000 | 战绩 15胜15负 (48.4%)     | 破百   6 | AST 24.8s
+# 53 Liu Hongyu         奖金 £  124,200 | 战绩 18胜13负 (54.5%)     | 破百  10 | AST 21.2s
+
+--- 3. 2026+ 高频交手对决 Top 10 ---
+Xiao Guodong vs Zhao Xintong: 2 - 4 (共 6 场)
+Jack Lisowski vs Zhang Anda: 1 - 4 (共 5 场)
+Mark Selby vs Wu Yize: 4 - 1 (共 5 场)
+Chris Wakelin vs Neil Robertson: 2 - 2 (共 4 场)
+Shaun Murphy vs Wu Yize: 0 - 4 (共 4 场)
+Neil Robertson vs Zhao Xintong: 1 - 3 (共 4 场)
+Chris Wakelin vs Joe O'Connor: 2 - 2 (共 4 场)
+Ashley Hugill vs Julien Leclercq: 0 - 4 (共 4 场)
+Oliver Sykes vs Zak Surety: 2 - 2 (共 4 场)
+Lei Peifan vs Ryan Day: 1 - 3 (共 4 场)
+
+--- 4. 世界前 16 出杆速度 (AST) 与破百对比 ---
+#13 Ronnie O'Sullivan    AST 17.1s  | 破百  11
+# 1 Zhao Xintong         AST 19.9s  | 破百  30
+# 9 Mark Williams        AST 20.6s  | 破百  17
+# 7 Shaun Murphy         AST 21.1s  | 破百  17
+# 5 Judd Trump           AST 21.6s  | 破百  21
+# 2 Wu Yize              AST 21.7s  | 破百  25
+# 8 Kyren Wilson         AST 21.7s  | 破百  32
+#16 Chang Bingyu         AST 22.3s  | 破百  36
+#12 Chris Wakelin        AST 22.7s  | 破百  14
+#15 Ali Carter           AST 22.8s  | 破百  11
+#10 Barry Hawkins        AST 23.5s  | 破百   6
+# 3 Neil Robertson       AST 24.4s  | 破百  17
+#11 Mark Allen           AST 25.4s  | 破百   -
+#14 Xiao Guodong         AST 25.7s  | 破百   6
+# 4 Mark Selby           AST 26.3s  | 破百  20
+# 6 John Higgins         AST 27.0s  | 破百  11
+
+--- 5. 指标相关性 (Pearson r, 有效样本 113 人) ---
+奖金 vs 胜率: 0.552
+奖金 vs 破百数: 0.642
+奖金 vs 出杆时间(AST): -0.302

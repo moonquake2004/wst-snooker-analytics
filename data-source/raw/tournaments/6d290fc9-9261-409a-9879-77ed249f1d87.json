@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "6d290fc9-9261-409a-9879-77ed249f1d87",
+    "attributes": {
+      "tournamentID": "6d290fc9-9261-409a-9879-77ed249f1d87",
+      "name": "British Open 2027",
+      "season": 2027,
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-05",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Cheltenham",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/british-open-2027",
+      "tournamentListingImage": "d71e2880-adc0-11f1-8ceb-21b78d8d09ca.png",
+      "winner": null,
+      "tournamentLogo": "d71e2880-adc0-11f1-8ceb-21b78d8d09ca.png",
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "British Open 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

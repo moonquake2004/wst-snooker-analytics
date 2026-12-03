@@ -2,7 +2,8 @@ name: Build and Deploy Snooker Analytics
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    # 23:00 UTC = 07:00 Beijing Time (UTC+8)
+    - cron: "0 23 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -14,6 +15,8 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      NETLIFY_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,13 +32,26 @@ jobs:
           node-version: "20"
           cache: "npm"
 
-      - name: Refresh live WST data if raw dataset is available
+      - name: Refresh live WST data on schedule or manual trigger
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          if [ -d "../wst-snooker-data/raw" ]; then
-            python3 scripts/refresh_live.py || echo "Live refresh skipped due to upstream error"
-            python3 scripts/build_data.py
+          if [ -d "data-source/raw" ]; then
+            python3 scripts/refresh_live.py
           else
-            echo "External wst-snooker-data directory not present; using committed public/data files."
+            echo "data-source/raw not found; skipping live refresh."
+          fi
+
+      - name: Commit updated data files back to main
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data-source/ public/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily WST snooker data sync [skip ci]"
+            git push
+          else
+            echo "No data changes to commit."
           fi
 
       - name: Run tests, install dependencies and build
@@ -50,3 +66,10 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+
+      - name: Deploy to Netlify (if NETLIFY_AUTH_TOKEN secret is configured)
+        if: env.NETLIFY_TOKEN != ''
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          npx --yes netlify-cli deploy --prod --dir=dist --site abc7559e-b359-4a23-86ba-727b55f1da33

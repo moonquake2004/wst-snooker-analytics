@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "c4a64317-2ab6-4742-b960-1c111ab2cc44",
+    "attributes": {
+      "tournamentID": "c4a64317-2ab6-4742-b960-1c111ab2cc44",
+      "name": "Tour Championship 2027",
+      "season": 2026,
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-04",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Manchester",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/tour-championship-2027-tickets",
+      "tournamentListingImage": "63454300-43d3-11f1-8db9-9956dba28f83.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": "tourchampionship",
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Tour Championship 2027",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "8a07ae9f-5d18-4d93-90c8-0814ae0467e0",
+    "attributes": {
+      "tournamentID": "8a07ae9f-5d18-4d93-90c8-0814ae0467e0",
+      "name": "BetVictor Championship League Snooker Invitational 2027 (Group 6)",
+      "season": 2026,
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-19",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Leicester",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": null,
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "BetVictor Championship League Snooker Invitational 2027 (Group 6)",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

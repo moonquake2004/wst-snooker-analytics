@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "af5ffef0-3e49-4698-9f23-f991f7cb0448",
+    "attributes": {
+      "tournamentID": "af5ffef0-3e49-4698-9f23-f991f7cb0448",
+      "name": "Asia-Oceania Q School 2026",
+      "season": 2025,
+      "startDate": "2026-05-14",
+      "endDate": "2026-05-24",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Bangkok",
+      "country": "Thailand ",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "33f32fe0-16b2-11ef-acad-13a1db53ff90.jpg",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Asia-Oceania Q School 2026",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

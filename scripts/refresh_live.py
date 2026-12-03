@@ -6,7 +6,8 @@ from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPTS_DIR.parent
-WST_DATA = Path(os.environ.get("WST_DATA_DIR", PROJECT_ROOT.parent / "wst-snooker-data"))
+DEFAULT_WST_DATA = PROJECT_ROOT / "data-source" if (PROJECT_ROOT / "data-source").exists() else PROJECT_ROOT.parent / "wst-snooker-data"
+WST_DATA = Path(os.environ.get("WST_DATA_DIR", DEFAULT_WST_DATA))
 RAW_DIR = WST_DATA / "raw"
 RANKINGS_DIR = RAW_DIR / "rankings"
 TOURNAMENTS_DIR = RAW_DIR / "tournaments"

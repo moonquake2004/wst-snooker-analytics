@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "af742f56-dbda-4f44-b6e4-e286dc30cf1e",
+    "attributes": {
+      "tournamentID": "af742f56-dbda-4f44-b6e4-e286dc30cf1e",
+      "name": "Snooker Club Live Podcast with Special Guests",
+      "season": 2024,
+      "startDate": "2025-01-11",
+      "endDate": "2025-01-11",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "London",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": "/tickets/snooker-club-live-podcast-2025-masters",
+      "tournamentListingImage": "4102eee0-aca4-11ef-8e73-194ce3827416.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": "json",
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "Snooker Club Live Podcast with Special Guests",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

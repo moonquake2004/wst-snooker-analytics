@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "3f54e585-dd78-477c-8f86-9c68af006af9",
+    "attributes": {
+      "tournamentID": "3f54e585-dd78-477c-8f86-9c68af006af9",
+      "name": "BetVictor Welsh Open 2027 Qualifiers",
+      "season": 2026,
+      "startDate": "2027-02-02",
+      "endDate": "2027-02-03",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Sheffield",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "aa70c3e0-a99a-11f0-b07b-c37c1a17df98.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "BetVictor Welsh Open 2027 Qualifiers",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}

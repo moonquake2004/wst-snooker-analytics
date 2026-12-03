@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "tournament",
+    "id": "2a3e0659-945f-41e7-8493-95500db278dc",
+    "attributes": {
+      "tournamentID": "2a3e0659-945f-41e7-8493-95500db278dc",
+      "name": "World Open 2027 Qualifiers",
+      "season": 2026,
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-06",
+      "customStartDate": null,
+      "customEndDate": null,
+      "venue": null,
+      "city": "Sheffield",
+      "country": "England",
+      "continent": "Europe",
+      "ticketingLink": null,
+      "tournamentListingImage": "a1fa04c0-483c-11f0-adfd-4754b41e3916.png",
+      "winner": null,
+      "tournamentLogo": null,
+      "tournamentLogoDark": null,
+      "tournamentBackgroundOverride": null,
+      "informationPage": null,
+      "published": true,
+      "drawContentType": null,
+      "scheduleArticleURL": null,
+      "source": "imga",
+      "matches": [],
+      "stages": [],
+      "fullName": "World Open 2027 Qualifiers",
+      "stageName": null,
+      "tournamentPromoImage": null
+    }
+  }
+}
