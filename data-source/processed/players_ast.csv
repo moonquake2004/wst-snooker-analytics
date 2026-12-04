@@ -46,16 +46,16 @@
 45,a85bdd17-6038-43c8-9cec-d492e4a8a2df,Jamie Jones,WAL,,,23.6
 46,ec561f17-e982-43b3-8807-82fc76adbe75,Barry Hawkins,ENG,,,23.6
 47,7ada76bf-e9ae-479f-84ab-1715d8131249,Antoni Kowalski,POL,,,23.7
-48,c37aba27-5b12-4fae-8a8b-9e749c7a25f3,Mark Allen,NIR,,,23.7
-49,6812d6d7-26ac-4201-98df-5647a49b8dfb,Steven Hallworth,ENG,,,23.8
-50,80c5ce19-2c01-48a4-85e4-c0304ac1ea4a,Ian Burns,ENG,,,23.8
-51,690dc31c-2392-4dd0-8dd9-52e5825cab46,Julien Leclercq,BEL,,,23.8
-52,e9a8f8aa-aa8c-4e64-baa4-3fcfd07ebb26,Ben Mertens,BEL,,,23.9
-53,6100064a-0ea4-4a0c-b8ee-0e2ddaa3def4,Jimmy White,ENG,,,24.1
-54,c07238de-bca9-4067-9749-00841bd06d28,Stephen Maguire,SCT,,,24.4
-55,8b83133a-4c15-4275-811e-bdf2cb02702f,Neil Robertson,AUS,,,24.4
-56,cc2c8bf7-0c67-4751-9e36-7b86718164b1,Ishpreet Singh Chadha,IND,,,24.5
-57,e8d25a73-348b-40cd-b4e8-f757250d8900,Louis Heathcote,ENG,,,24.5
+48,6812d6d7-26ac-4201-98df-5647a49b8dfb,Steven Hallworth,ENG,,,23.8
+49,80c5ce19-2c01-48a4-85e4-c0304ac1ea4a,Ian Burns,ENG,,,23.8
+50,690dc31c-2392-4dd0-8dd9-52e5825cab46,Julien Leclercq,BEL,,,23.8
+51,e9a8f8aa-aa8c-4e64-baa4-3fcfd07ebb26,Ben Mertens,BEL,,,23.9
+52,6100064a-0ea4-4a0c-b8ee-0e2ddaa3def4,Jimmy White,ENG,,,24.1
+53,c07238de-bca9-4067-9749-00841bd06d28,Stephen Maguire,SCT,,,24.4
+54,8b83133a-4c15-4275-811e-bdf2cb02702f,Neil Robertson,AUS,,,24.4
+55,cc2c8bf7-0c67-4751-9e36-7b86718164b1,Ishpreet Singh Chadha,IND,,,24.5
+56,e8d25a73-348b-40cd-b4e8-f757250d8900,Louis Heathcote,ENG,,,24.5
+57,c37aba27-5b12-4fae-8a8b-9e749c7a25f3,Mark Allen,NIR,,,24.5
 58,bc4020ad-76c2-42a4-8994-dd0f756d0b6a,Reanne Evans,ENG,,,24.8
 59,5587fb4d-8517-4572-918e-65ff83b71d74,He Guoqiang,CHN,,,24.8
 60,022c7a82-72c5-4fb5-a748-eb9b249d33fb,Lyu Haotian,CHN,,,24.8
@@ -96,8 +96,8 @@
 95,ff710b2f-cf05-45d6-840e-e10a7dc9f921,Scott Donaldson,SCT,,,27
 96,edcdfdad-8c65-48fb-94f0-b9b3ac9ad04d,Sam Craigie,ENG,,,27
 97,21562eff-d656-45b4-bbd5-ba3142319f3e,Paul Norris,ENG,,,27
-98,a5eecca1-8302-4739-84fc-6721627baa43,John Higgins,SCT,,,27.1
-99,cf6b1e24-e90e-4420-8290-1c1b0f9ea97e,Jiang Jun,CHN,,,27.1
+98,cf6b1e24-e90e-4420-8290-1c1b0f9ea97e,Jiang Jun,CHN,,,27.1
+99,a5eecca1-8302-4739-84fc-6721627baa43,John Higgins,SCT,,,27.2
 100,0304ea03-eeb6-4f10-bea9-2d2519acdf15,Fergal Quinn,NIR,,,27.3
 101,80b7e0a3-61eb-4a12-b4c4-9d6da83d5b24,Ricky Walden,ENG,,,27.4
 102,036bc430-6c51-4d63-a366-a6ca218f7f39,Jak Jones,WAL,,,27.5

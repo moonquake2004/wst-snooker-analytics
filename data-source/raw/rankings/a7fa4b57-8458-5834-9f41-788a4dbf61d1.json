@@ -1649,9 +1649,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:d8e27c3a-0492-42a7-9f12-efa195b2b8d2",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
       "attributes": {
         "position": 62,
+        "prizeMoney": 31250,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:d8e27c3a-0492-42a7-9f12-efa195b2b8d2",
+      "attributes": {
+        "position": 63,
         "prizeMoney": 30750,
         "centuriesCount": null,
         "playerAst": null,
@@ -1678,7 +1705,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:40859ee8-e438-4062-aa9b-84e4e8e22bac",
       "attributes": {
-        "position": 63,
+        "position": 64,
         "prizeMoney": 30375,
         "centuriesCount": null,
         "playerAst": null,
@@ -1705,7 +1732,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:8954fbf2-3b42-4af9-981b-333ec1cd8b03",
       "attributes": {
-        "position": 64,
+        "position": 65,
         "prizeMoney": 29875,
         "centuriesCount": null,
         "playerAst": null,
@@ -1732,7 +1759,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:cf6b1e24-e90e-4420-8290-1c1b0f9ea97e",
       "attributes": {
-        "position": 65,
+        "position": 66,
         "prizeMoney": 29750,
         "centuriesCount": null,
         "playerAst": null,
@@ -1759,7 +1786,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:6812d6d7-26ac-4201-98df-5647a49b8dfb",
       "attributes": {
-        "position": 66,
+        "position": 67,
         "prizeMoney": 27350,
         "centuriesCount": null,
         "playerAst": null,
@@ -1786,7 +1813,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:690dc31c-2392-4dd0-8dd9-52e5825cab46",
       "attributes": {
-        "position": 67,
+        "position": 68,
         "prizeMoney": 26475,
         "centuriesCount": null,
         "playerAst": null,
@@ -1813,7 +1840,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:ad650d94-b08b-4dc5-9c5f-1653dc909127",
       "attributes": {
-        "position": 68,
+        "position": 69,
         "prizeMoney": 26250,
         "centuriesCount": null,
         "playerAst": null,
@@ -1840,7 +1867,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:c7c75376-75ce-4e4b-ba26-d6c8a098ec9b",
       "attributes": {
-        "position": 69,
+        "position": 70,
         "prizeMoney": 26100,
         "centuriesCount": null,
         "playerAst": null,
@@ -1867,7 +1894,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:710a2723-9694-4cca-8827-64ee50386179",
       "attributes": {
-        "position": 70,
+        "position": 71,
         "prizeMoney": 24875,
         "centuriesCount": null,
         "playerAst": null,
@@ -1894,7 +1921,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:a85bdd17-6038-43c8-9cec-d492e4a8a2df",
       "attributes": {
-        "position": 71,
+        "position": 72,
         "prizeMoney": 24775,
         "centuriesCount": null,
         "playerAst": null,
@@ -1921,7 +1948,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:e8d25a73-348b-40cd-b4e8-f757250d8900",
       "attributes": {
-        "position": 72,
+        "position": 73,
         "prizeMoney": 24500,
         "centuriesCount": null,
         "playerAst": null,
@@ -1948,7 +1975,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:cc2c8bf7-0c67-4751-9e36-7b86718164b1",
       "attributes": {
-        "position": 73,
+        "position": 74,
         "prizeMoney": 24250,
         "centuriesCount": null,
         "playerAst": null,
@@ -1975,7 +2002,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:9e0b1245-cc2c-4dab-ad27-46db80701684",
       "attributes": {
-        "position": 74,
+        "position": 75,
         "prizeMoney": 24250,
         "centuriesCount": null,
         "playerAst": null,
@@ -2002,7 +2029,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:8051730e-7460-4773-b262-9188f2166f61",
       "attributes": {
-        "position": 75,
+        "position": 76,
         "prizeMoney": 24000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2029,7 +2056,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:b14ee98b-012b-4f8c-8c05-2ed8a8a14a37",
       "attributes": {
-        "position": 76,
+        "position": 77,
         "prizeMoney": 23850,
         "centuriesCount": null,
         "playerAst": null,
@@ -2056,7 +2083,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:32dedd2f-0e09-4c03-bed3-679646da516b",
       "attributes": {
-        "position": 77,
+        "position": 78,
         "prizeMoney": 23525,
         "centuriesCount": null,
         "playerAst": null,
@@ -2083,7 +2110,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:5d419487-e341-4301-a4f5-e493a2a78754",
       "attributes": {
-        "position": 78,
+        "position": 79,
         "prizeMoney": 23400,
         "centuriesCount": null,
         "playerAst": null,
@@ -2110,7 +2137,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:1c7c254d-8090-4c5a-991b-919545ac98a7",
       "attributes": {
-        "position": 79,
+        "position": 80,
         "prizeMoney": 22850,
         "centuriesCount": null,
         "playerAst": null,
@@ -2137,7 +2164,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:8195961a-a4b7-4ba7-960b-08ab4778dbd3",
       "attributes": {
-        "position": 80,
+        "position": 81,
         "prizeMoney": 22250,
         "centuriesCount": null,
         "playerAst": null,
@@ -2164,7 +2191,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:a79f9ab9-0355-4afe-8d3c-e8f7d3a9b631",
       "attributes": {
-        "position": 81,
+        "position": 82,
         "prizeMoney": 20825,
         "centuriesCount": null,
         "playerAst": null,
@@ -2191,7 +2218,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:65ce7fa9-bccd-4ac5-a07f-cb02c6759190",
       "attributes": {
-        "position": 82,
+        "position": 83,
         "prizeMoney": 20500,
         "centuriesCount": null,
         "playerAst": null,
@@ -2218,7 +2245,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:f9fda04a-5ce0-4b20-8a92-406ee6bae237",
       "attributes": {
-        "position": 83,
+        "position": 84,
         "prizeMoney": 20425,
         "centuriesCount": null,
         "playerAst": null,
@@ -2245,7 +2272,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:b29c7ae2-4f1c-413c-92bb-01ce78d99b08",
       "attributes": {
-        "position": 84,
+        "position": 85,
         "prizeMoney": 20100,
         "centuriesCount": null,
         "playerAst": null,
@@ -2272,7 +2299,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:29c6b702-22e3-4c29-a4ad-5ff541e2067c",
       "attributes": {
-        "position": 85,
+        "position": 86,
         "prizeMoney": 19850,
         "centuriesCount": null,
         "playerAst": null,
@@ -2285,33 +2312,6 @@
           "data": {
             "type": "participant",
             "id": "29c6b702-22e3-4c29-a4ad-5ff541e2067c"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
-      "attributes": {
-        "position": 86,
-        "prizeMoney": 18750,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3"
           }
         },
         "ranking": {
@@ -6238,6 +6238,42 @@
     },
     {
       "type": "participant",
+      "id": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
+      "attributes": {
+        "firstName": "Mark",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Allen",
+        "customSurname": null,
+        "nickname": "The Pistol",
+        "customNickname": null,
+        "playerSlug": "mark-allen",
+        "dob": "1986-02-22",
+        "customDob": null,
+        "country": "NIR",
+        "countryCode": "gb-nir",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2005,
+        "customTurnedPro": 2005,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
+          "profile": "159b2430-9a89-11ee-8ed5-578a471e1018.png",
+          "appProfile": null,
+          "leftSide": "15cd30b0-9a89-11ee-a448-57918c6defb3.png",
+          "rightSide": "15cfefd0-9a89-11ee-897d-9b765cd7e2d3.png",
+          "movingProfile": "545010c0-a982-11ee-825d-2bbe59c053eb.webm"
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c37aba27-5b12-4fae-8a8b-9e749c7a25f3"
+      }
+    },
+    {
+      "type": "participant",
       "id": "d8e27c3a-0492-42a7-9f12-efa195b2b8d2",
       "attributes": {
         "firstName": "Gao",
@@ -7062,42 +7098,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/29c6b702-22e3-4c29-a4ad-5ff541e2067c"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
-      "attributes": {
-        "firstName": "Mark",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Allen",
-        "customSurname": null,
-        "nickname": "The Pistol",
-        "customNickname": null,
-        "playerSlug": "mark-allen",
-        "dob": "1986-02-22",
-        "customDob": null,
-        "country": "NIR",
-        "countryCode": "gb-nir",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2005,
-        "customTurnedPro": 2005,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
-          "profile": "159b2430-9a89-11ee-8ed5-578a471e1018.png",
-          "appProfile": null,
-          "leftSide": "15cd30b0-9a89-11ee-a448-57918c6defb3.png",
-          "rightSide": "15cfefd0-9a89-11ee-897d-9b765cd7e2d3.png",
-          "movingProfile": "545010c0-a982-11ee-825d-2bbe59c053eb.webm"
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c37aba27-5b12-4fae-8a8b-9e749c7a25f3"
       }
     },
     {
