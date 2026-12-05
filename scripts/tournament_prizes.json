@@ -48,6 +48,21 @@
       "runnerUp": 100000
     },
     {
+      "match": ["china open"],
+      "exclude": ["qualifiers"],
+      "minYear": 2026,
+      "total": 1205000,
+      "winner": 250000,
+      "runnerUp": 100000
+    },
+    {
+      "match": ["shenzhen open"],
+      "exclude": ["qualifiers"],
+      "total": 850000,
+      "winner": 177000,
+      "runnerUp": 76000
+    },
+    {
       "match": ["shanghai masters"],
       "exclude": ["qualifiers"],
       "total": 825000,
@@ -151,12 +166,19 @@
       "runnerUp": 45000
     },
     {
-      "match": ["english open", "scottish open", "welsh open", "northern ireland open", "german masters"],
+      "match": ["english open", "scottish open", "welsh open", "northern ireland open", "german masters", "european masters"],
       "exclude": ["qualifiers"],
       "maxYear": 2023,
       "total": 427000,
       "winner": 80000,
       "runnerUp": 35000
+    },
+    {
+      "match": ["world mixed doubles"],
+      "exclude": ["qualifiers"],
+      "total": 140000,
+      "winner": 60000,
+      "runnerUp": 40000
     },
     {
       "match": ["shoot out"],
@@ -168,6 +190,14 @@
     {
       "match": ["championship league"],
       "includeAll": ["stage three"],
+      "exclude": ["invitational", "qualifiers"],
+      "total": 328000,
+      "winner": 33000,
+      "runnerUp": 23000
+    },
+    {
+      "match": ["cls"],
+      "includeAll": ["stage 3"],
       "exclude": ["invitational", "qualifiers"],
       "total": 328000,
       "winner": 33000,
