@@ -381,14 +381,27 @@ export default function RecordsAndTrendsSection({
 
             <div style={{ background: "var(--bg-elevated)", borderRadius: 12, padding: 14, border: "1px solid var(--border)" }}>
               <div style={{ fontWeight: 700, fontSize: 13, color: "var(--gold)", marginBottom: 8 }}>{t.oldest147Title}</div>
-              {(stats147.oldest || []).map((item, i) => (
-                <div key={`${item.name}-${i}`} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, padding: "5px 0", borderBottom: "1px solid rgba(30,63,49,0.4)" }}>
-                  <span>#{i + 1} {lang === "zh" ? item.nameZh : item.name}</span>
-                  <span className="mono" style={{ color: "var(--gold)" }}>
-                    {item.ageYrs}{t.ageYearsUnit}{item.ageDaysRem}{t.ageDaysUnit} ({item.date})
-                  </span>
-                </div>
-              ))}
+              {(stats147.oldest || []).map((item, i, arr) => {
+                const sameDayTotal = arr.filter((x) => x.name === item.name && x.date === item.date).length;
+                const sameDayOrder = sameDayTotal > 1
+                  ? arr.slice(0, i + 1).filter((x) => x.name === item.name && x.date === item.date).length
+                  : 0;
+                return (
+                  <div key={`${item.name}-${i}`} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, padding: "5px 0", borderBottom: "1px solid rgba(30,63,49,0.4)", gap: 8 }}>
+                    <span>
+                      #{i + 1} {lang === "zh" ? item.nameZh : item.name}
+                      {sameDayOrder > 0 && (
+                        <span style={{ fontSize: 11, color: "var(--text-muted)", marginLeft: 6 }}>
+                          {lang === "zh" ? `· 同场第${sameDayOrder}杆` : `· #${sameDayOrder} same match`}
+                        </span>
+                      )}
+                    </span>
+                    <span className="mono" style={{ color: "var(--gold)" }}>
+                      {item.ageYrs}{t.ageYearsUnit}{item.ageDaysRem}{t.ageDaysUnit} ({item.date})
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
