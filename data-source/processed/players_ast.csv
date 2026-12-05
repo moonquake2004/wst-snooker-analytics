@@ -1,5 +1,5 @@
 ﻿position,playerID,playerName,country,prizeMoney,centuriesCount,playerAst
-1,226c7294-655e-4925-bcde-17330ddfc438,Ronnie O'Sullivan,ENG,,,17.2
+1,226c7294-655e-4925-bcde-17330ddfc438,Ronnie O'Sullivan,ENG,,,17.7
 2,67203224-1d66-4c1e-b655-150f4f835aba,Thepchaiya Un-Nooh,THA,,,18.3
 3,d56f02ab-f2df-41ca-b9a4-24167aded141,Jack Lisowski,ENG,,,19
 4,895d376f-9f42-4e67-8a63-bc78676d0726,Zhao Xintong,CHN,,,20.1
@@ -14,19 +14,19 @@
 13,b6350368-74fc-4adf-92c8-ff9126e90541,Alfie Burden,ENG,,,20.9
 14,e5f4377c-5119-4c0a-9a88-e42eb8e48677,Gary Wilson,ENG,,,20.9
 15,b614e094-3724-419a-a052-13261ace5b05,Liu Hongyu,CHN,,,21.2
-16,03fe92d3-ad85-434c-bc17-5fe02a496187,Shaun Murphy,ENG,,,21.5
-17,8954fbf2-3b42-4af9-981b-333ec1cd8b03,Robbie Williams,ENG,,,21.5
+16,8954fbf2-3b42-4af9-981b-333ec1cd8b03,Robbie Williams,ENG,,,21.5
+17,03fe92d3-ad85-434c-bc17-5fe02a496187,Shaun Murphy,ENG,,,21.5
 18,5012642c-60cc-4ab3-a41b-b152370562eb,Marco Fu,HKG,,,21.6
-19,e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f,Judd Trump,ENG,,,21.7
-20,d935d534-e696-4292-b773-e9b8efee1ea7,Wu Yize,CHN,,,21.7
-21,a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4,Kyren Wilson,ENG,,,21.8
-22,5d419487-e341-4301-a4f5-e493a2a78754,Ryan Day,WAL,,,21.8
-23,69df4145-0b26-4a1e-9afb-c9ae74fa3fd1,Tom Ford,ENG,,,21.9
+19,d935d534-e696-4292-b773-e9b8efee1ea7,Wu Yize,CHN,,,21.6
+20,a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4,Kyren Wilson,ENG,,,21.8
+21,5d419487-e341-4301-a4f5-e493a2a78754,Ryan Day,WAL,,,21.8
+22,69df4145-0b26-4a1e-9afb-c9ae74fa3fd1,Tom Ford,ENG,,,21.9
+23,e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f,Judd Trump,ENG,,,21.9
 24,99019ac8-ad6a-4927-9f93-1935ea43ca55,Hossein Vafaei,IRN,,,21.9
 25,75baf94d-2c63-42dc-8acb-4e7a5a7bcb09,Liam Graham,SCT,,,22
 26,0106063a-5a37-47c3-9cbf-67a891012a5e,Dylan Emery,WAL,,,22.3
 27,f3c7e0cf-7cb6-405e-9ba1-4d02716a20c3,Si Jiahui,CHN,,,22.4
-28,f4834b43-a4d4-4810-ba79-b9a288e65f96,Chang Bingyu,CHN,,,22.4
+28,f4834b43-a4d4-4810-ba79-b9a288e65f96,Chang Bingyu,CHN,,,22.5
 29,1c7c254d-8090-4c5a-991b-919545ac98a7,Cheung Ka Wai,HKG,,,22.6
 30,a1beeb4b-2493-476c-9682-1900eb83c2d5,Chris Wakelin,ENG,,,22.7
 31,af1c65bd-d676-4bfc-8e93-65e34adf93c7,Matthew Stevens,WAL,,,22.7
@@ -55,7 +55,7 @@
 54,8b83133a-4c15-4275-811e-bdf2cb02702f,Neil Robertson,AUS,,,24.4
 55,cc2c8bf7-0c67-4751-9e36-7b86718164b1,Ishpreet Singh Chadha,IND,,,24.5
 56,e8d25a73-348b-40cd-b4e8-f757250d8900,Louis Heathcote,ENG,,,24.5
-57,c37aba27-5b12-4fae-8a8b-9e749c7a25f3,Mark Allen,NIR,,,24.5
+57,c37aba27-5b12-4fae-8a8b-9e749c7a25f3,Mark Allen,NIR,,,24.7
 58,bc4020ad-76c2-42a4-8994-dd0f756d0b6a,Reanne Evans,ENG,,,24.8
 59,5587fb4d-8517-4572-918e-65ff83b71d74,He Guoqiang,CHN,,,24.8
 60,022c7a82-72c5-4fb5-a748-eb9b249d33fb,Lyu Haotian,CHN,,,24.8
@@ -74,7 +74,7 @@
 73,b29c7ae2-4f1c-413c-92bb-01ce78d99b08,Jamie Clarke,WAL,,,25.4
 74,6757b432-8dc6-4c8d-a345-dac8eb58edf5,David Lilley,ENG,,,25.5
 75,ac932300-dacb-4e91-803b-99a03fa20853,Stuart Bingham,ENG,,,25.5
-76,0512f55a-faea-48df-a8fc-895fbcaef511,Zhang Anda,CHN,,,25.6
+76,0512f55a-faea-48df-a8fc-895fbcaef511,Zhang Anda,CHN,,,25.7
 77,88d6ae87-2549-4c53-8848-b85c82fac269,Chatchapong Nasa,THA,,,25.9
 78,1b987fe8-f707-4f12-95a4-ac44a3e4573d,Michael Holt,ENG,,,25.9
 79,0b1facec-18f8-4b79-898a-d560dbfa5d92,Oliver Sykes,ENG,,,25.9

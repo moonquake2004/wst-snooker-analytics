@@ -4,6 +4,8 @@ on:
   schedule:
     # 23:07 UTC = 07:07 Beijing Time (UTC+8), off-peak minute to avoid top-of-hour GitHub cron delays
     - cron: "7 23 * * *"
+    # 01:23 UTC = 09:23 Beijing Time backup run in case GitHub drops the primary schedule
+    - cron: "23 1 * * *"
   workflow_dispatch:
   push:
     branches:
