@@ -2,10 +2,10 @@
   "data": [
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:895d376f-9f42-4e67-8a63-bc78676d0726",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 1,
-        "prizeMoney": 1296300,
+        "prizeMoney": 1348900,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -16,7 +16,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "895d376f-9f42-4e67-8a63-bc78676d0726"
+            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
           }
         },
         "ranking": {
@@ -29,10 +29,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:d935d534-e696-4292-b773-e9b8efee1ea7",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:895d376f-9f42-4e67-8a63-bc78676d0726",
       "attributes": {
         "position": 2,
-        "prizeMoney": 1286400,
+        "prizeMoney": 1296300,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -43,7 +43,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
+            "id": "895d376f-9f42-4e67-8a63-bc78676d0726"
           }
         },
         "ranking": {
@@ -137,10 +137,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:03fe92d3-ad85-434c-bc17-5fe02a496187",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
       "attributes": {
         "position": 6,
-        "prizeMoney": 886400,
+        "prizeMoney": 935050,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -151,7 +151,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "03fe92d3-ad85-434c-bc17-5fe02a496187"
+            "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
           }
         },
         "ranking": {
@@ -164,10 +164,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:03fe92d3-ad85-434c-bc17-5fe02a496187",
       "attributes": {
         "position": 7,
-        "prizeMoney": 872550,
+        "prizeMoney": 886400,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -178,7 +178,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
+            "id": "03fe92d3-ad85-434c-bc17-5fe02a496187"
           }
         },
         "ranking": {
@@ -3502,42 +3502,6 @@
     },
     {
       "type": "participant",
-      "id": "895d376f-9f42-4e67-8a63-bc78676d0726",
-      "attributes": {
-        "firstName": "Zhao",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Xintong",
-        "customSurname": null,
-        "nickname": "The Cyclone",
-        "customNickname": "The Cyclone",
-        "playerSlug": "zhao-xintong",
-        "dob": "1997-04-03",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2016,
-        "customTurnedPro": 2016,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "895d376f-9f42-4e67-8a63-bc78676d0726",
-          "profile": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
-          "appProfile": null,
-          "leftSide": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
-          "rightSide": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/895d376f-9f42-4e67-8a63-bc78676d0726"
-      }
-    },
-    {
-      "type": "participant",
       "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "firstName": "Wu",
@@ -3570,6 +3534,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "895d376f-9f42-4e67-8a63-bc78676d0726",
+      "attributes": {
+        "firstName": "Zhao",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Xintong",
+        "customSurname": null,
+        "nickname": "The Cyclone",
+        "customNickname": "The Cyclone",
+        "playerSlug": "zhao-xintong",
+        "dob": "1997-04-03",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2016,
+        "customTurnedPro": 2016,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "895d376f-9f42-4e67-8a63-bc78676d0726",
+          "profile": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
+          "appProfile": null,
+          "leftSide": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
+          "rightSide": "fc783740-a782-11f1-a13e-1feadb360b9d.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/895d376f-9f42-4e67-8a63-bc78676d0726"
       }
     },
     {
@@ -3682,42 +3682,6 @@
     },
     {
       "type": "participant",
-      "id": "03fe92d3-ad85-434c-bc17-5fe02a496187",
-      "attributes": {
-        "firstName": "Shaun",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Murphy",
-        "customSurname": null,
-        "nickname": "The Magician",
-        "customNickname": null,
-        "playerSlug": "shaun-murphy",
-        "dob": "1982-08-10",
-        "customDob": null,
-        "country": "ENG",
-        "countryCode": "gb-eng",
-        "height": null,
-        "weight": null,
-        "turnedPro": 1998,
-        "customTurnedPro": 1998,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "03fe92d3-ad85-434c-bc17-5fe02a496187",
-          "profile": "77b40e90-9b72-11ee-b325-2f54be7c63b2.png",
-          "appProfile": null,
-          "leftSide": "77596b70-9b72-11ee-913a-4bc98ac612d5.png",
-          "rightSide": "77f27720-9b72-11ee-b9f1-19b656524ab0.png",
-          "movingProfile": "e318dc70-943c-11ee-9f76-1d3fc9b195f6.webm"
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/03fe92d3-ad85-434c-bc17-5fe02a496187"
-      }
-    },
-    {
-      "type": "participant",
       "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
       "attributes": {
         "firstName": "Judd",
@@ -3750,6 +3714,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "03fe92d3-ad85-434c-bc17-5fe02a496187",
+      "attributes": {
+        "firstName": "Shaun",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Murphy",
+        "customSurname": null,
+        "nickname": "The Magician",
+        "customNickname": null,
+        "playerSlug": "shaun-murphy",
+        "dob": "1982-08-10",
+        "customDob": null,
+        "country": "ENG",
+        "countryCode": "gb-eng",
+        "height": null,
+        "weight": null,
+        "turnedPro": 1998,
+        "customTurnedPro": 1998,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "03fe92d3-ad85-434c-bc17-5fe02a496187",
+          "profile": "77b40e90-9b72-11ee-b325-2f54be7c63b2.png",
+          "appProfile": null,
+          "leftSide": "77596b70-9b72-11ee-913a-4bc98ac612d5.png",
+          "rightSide": "77f27720-9b72-11ee-b9f1-19b656524ab0.png",
+          "movingProfile": "e318dc70-943c-11ee-9f76-1d3fc9b195f6.webm"
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/03fe92d3-ad85-434c-bc17-5fe02a496187"
       }
     },
     {
