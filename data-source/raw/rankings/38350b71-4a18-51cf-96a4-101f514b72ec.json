@@ -29,9 +29,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
       "attributes": {
         "position": 2,
+        "prizeMoney": 869550,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "38350b71-4a18-51cf-96a4-101f514b72ec"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
+      "attributes": {
+        "position": 3,
         "prizeMoney": 860450,
         "centuriesCount": null,
         "playerAst": null,
@@ -58,7 +85,7 @@
       "type": "ranking-position",
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec:8b83133a-4c15-4275-811e-bdf2cb02702f",
       "attributes": {
-        "position": 3,
+        "position": 4,
         "prizeMoney": 825750,
         "centuriesCount": null,
         "playerAst": null,
@@ -85,7 +112,7 @@
       "type": "ranking-position",
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec:895d376f-9f42-4e67-8a63-bc78676d0726",
       "attributes": {
-        "position": 4,
+        "position": 5,
         "prizeMoney": 796300,
         "centuriesCount": null,
         "playerAst": null,
@@ -112,7 +139,7 @@
       "type": "ranking-position",
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec:03fe92d3-ad85-434c-bc17-5fe02a496187",
       "attributes": {
-        "position": 5,
+        "position": 6,
         "prizeMoney": 744500,
         "centuriesCount": null,
         "playerAst": null,
@@ -125,33 +152,6 @@
           "data": {
             "type": "participant",
             "id": "03fe92d3-ad85-434c-bc17-5fe02a496187"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "38350b71-4a18-51cf-96a4-101f514b72ec"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
-      "attributes": {
-        "position": 6,
-        "prizeMoney": 682050,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
           }
         },
         "ranking": {
@@ -3524,6 +3524,42 @@
     },
     {
       "type": "participant",
+      "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
+      "attributes": {
+        "firstName": "Judd",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Trump",
+        "customSurname": null,
+        "nickname": "The Ace in the Pack",
+        "customNickname": "The Ace in the Pack",
+        "playerSlug": "judd-trump",
+        "dob": "1989-08-20",
+        "customDob": null,
+        "country": "ENG",
+        "countryCode": "gb-eng",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2005,
+        "customTurnedPro": 2005,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
+          "profile": "b217a330-9b95-11ee-a374-adc81d8d39cb.png",
+          "appProfile": null,
+          "leftSide": "b1c16ce0-9b95-11ee-a374-adc81d8d39cb.png",
+          "rightSide": "b27887e0-9b95-11ee-a374-adc81d8d39cb.png",
+          "movingProfile": "546609c0-a982-11ee-956a-83af5a454456.webm"
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
+      }
+    },
+    {
+      "type": "participant",
       "id": "ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
       "attributes": {
         "firstName": "Mark",
@@ -3664,42 +3700,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/03fe92d3-ad85-434c-bc17-5fe02a496187"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
-      "attributes": {
-        "firstName": "Judd",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Trump",
-        "customSurname": null,
-        "nickname": "The Ace in the Pack",
-        "customNickname": "The Ace in the Pack",
-        "playerSlug": "judd-trump",
-        "dob": "1989-08-20",
-        "customDob": null,
-        "country": "ENG",
-        "countryCode": "gb-eng",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2005,
-        "customTurnedPro": 2005,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f",
-          "profile": "b217a330-9b95-11ee-a374-adc81d8d39cb.png",
-          "appProfile": null,
-          "leftSide": "b1c16ce0-9b95-11ee-a374-adc81d8d39cb.png",
-          "rightSide": "b27887e0-9b95-11ee-a374-adc81d8d39cb.png",
-          "movingProfile": "546609c0-a982-11ee-956a-83af5a454456.webm"
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/e2f3cfe7-6138-4ce6-b1dc-77dcc1d0a65f"
       }
     },
     {
