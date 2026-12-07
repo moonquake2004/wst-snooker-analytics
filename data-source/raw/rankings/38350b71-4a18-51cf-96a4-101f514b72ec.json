@@ -3470,7 +3470,7 @@
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec",
       "attributes": {
         "name": "End of Season Rankings",
-        "recalculateAfter": "End of Season Rankings 2026/27 before 2026 UK Championship",
+        "recalculateAfter": "End of Season Rankings 2026/27 before 2026 Shoot Out",
         "rankingType": "provisional",
         "live": true,
         "rankingOrder": 4,
