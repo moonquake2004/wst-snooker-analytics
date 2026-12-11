@@ -36,6 +36,7 @@ export default function App() {
   const [lang, setLang] = useState("zh");
   const [tab, setTab] = useState("rankings");
   const [filterMode, setFilterMode] = useState("all");
+  const [rankMode, setRankMode] = useState("official");
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState("rank");
   const [sortAsc, setSortAsc] = useState(true);
@@ -205,11 +206,13 @@ export default function App() {
     let list = players.map((p) => ({
       ...p,
       titles: p.career?.rankingTitles ?? 0,
+      displayRank: rankMode === "live" ? (p.liveRank ?? p.rank) : p.rank,
+      displayPrize: rankMode === "live" ? (p.livePrizeMoney ?? p.prizeMoney) : p.prizeMoney,
     }));
     if (filterMode === "chn") {
       list = list.filter((p) => p.country === "CHN");
     } else if (filterMode === "top16") {
-      list = list.filter((p) => p.rank && p.rank <= 16);
+      list = list.filter((p) => p.displayRank && p.displayRank <= 16);
     } else if (filterMode === "qualified") {
       list = list.filter((p) => p.matches >= 15);
     } else if (filterMode === "champions") {
@@ -227,15 +230,17 @@ export default function App() {
           (p.nicknameZh && p.nicknameZh.toLowerCase().includes(q))
       );
     }
+    const effectiveKey =
+      sortKey === "rank" ? "displayRank" : sortKey === "prizeMoney" ? "displayPrize" : sortKey;
     return [...list].sort((a, b) => {
-      const va = a[sortKey] ?? (sortAsc ? 999999 : -1);
-      const vb = b[sortKey] ?? (sortAsc ? 999999 : -1);
+      const va = a[effectiveKey] ?? (sortAsc ? 999999 : -1);
+      const vb = b[effectiveKey] ?? (sortAsc ? 999999 : -1);
       if (typeof va === "string" && typeof vb === "string") {
         return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
       }
       return sortAsc ? va - vb : vb - va;
     });
-  }, [players, filterMode, search, sortKey, sortAsc]);
+  }, [players, filterMode, rankMode, search, sortKey, sortAsc]);
 
   const topChampions = useMemo(() => {
     return [...players]
@@ -298,6 +303,14 @@ export default function App() {
     () => matches.filter((m) => m.status === "Completed").length,
     [matches]
   );
+
+  const topRankedPlayer = useMemo(() => {
+    if (!players.length) return null;
+    if (rankMode === "live") {
+      return [...players].sort((a, b) => (a.liveRank ?? 999) - (b.liveRank ?? 999))[0];
+    }
+    return players[0];
+  }, [players, rankMode]);
 
   const topWinRatePlayer = useMemo(() => {
     return [...players]
@@ -418,15 +431,17 @@ export default function App() {
 
       <section className="kpi-grid">
         <div
-          className={`kpi-card ${players[0] ? "kpi-card--interactive" : ""}`}
-          onClick={() => players[0] && setSelectedPlayer(players[0])}
+          className={`kpi-card ${topRankedPlayer ? "kpi-card--interactive" : ""}`}
+          onClick={() => topRankedPlayer && setSelectedPlayer(topRankedPlayer)}
         >
           <div className="kpi-label">
-            <span>{t.kpiWorldNo1}</span>
-            <span className="kpi-tag">NO.1</span>
+            <span>{rankMode === "live" ? t.kpiLiveWorldNo1 : t.kpiWorldNo1}</span>
+            <span className="kpi-tag">{rankMode === "live" ? "LIVE" : "NO.1"}</span>
           </div>
-          <div className="kpi-value">{pName(players[0])}</div>
-          <div className="kpi-sub mono">£{(players[0]?.prizeMoney || 0).toLocaleString()}</div>
+          <div className="kpi-value">{pName(topRankedPlayer)}</div>
+          <div className="kpi-sub mono">
+            £{((rankMode === "live" ? topRankedPlayer?.livePrizeMoney : topRankedPlayer?.prizeMoney) || 0).toLocaleString()}
+          </div>
         </div>
 
         <div
@@ -806,9 +821,35 @@ export default function App() {
 
           <section className="panel">
             <div className="panel-header">
-              <div className="panel-title">
-                <Trophy size={18} color="var(--gold)" />
-                {formatT(t.rankingsTitle, { n: filteredPlayers.length })}
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                <div className="panel-title">
+                  <Trophy size={18} color="var(--gold)" />
+                  {formatT(t.rankingsTitle, { n: filteredPlayers.length })}
+                </div>
+                <div className="dm-mode-picker" role="group" aria-label="Ranking mode">
+                  <button
+                    type="button"
+                    className={`dm-mode-btn ${rankMode === "official" ? "active" : ""}`}
+                    onClick={() => {
+                      setRankMode("official");
+                      setSortKey("rank");
+                      setSortAsc(true);
+                    }}
+                  >
+                    {t.rankModeOfficial}
+                  </button>
+                  <button
+                    type="button"
+                    className={`dm-mode-btn ${rankMode === "live" ? "active" : ""}`}
+                    onClick={() => {
+                      setRankMode("live");
+                      setSortKey("rank");
+                      setSortAsc(true);
+                    }}
+                  >
+                    {t.rankModeLive}
+                  </button>
+                </div>
               </div>
 
               <div className="controls-row">
@@ -862,10 +903,17 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredPlayers.map((p) => (
+                  {filteredPlayers.map((p) => {
+                    const delta = rankMode === "live" && p.rank && p.liveRank ? p.rank - p.liveRank : 0;
+                    return (
                     <tr key={p.id} className="clickable-row" onClick={() => setSelectedPlayer(p)}>
-                      <td className="mono" style={{ color: p.rank <= 16 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>
-                        #{p.rank}
+                      <td className="mono" style={{ color: p.displayRank <= 16 ? "var(--gold)" : "var(--text-muted)", fontWeight: 700 }}>
+                        #{p.displayRank}
+                        {delta !== 0 && (
+                          <span style={{ fontSize: 10, marginLeft: 5, color: delta > 0 ? "var(--emerald)" : "var(--rose)" }}>
+                            {delta > 0 ? `↑${delta}` : `↓${Math.abs(delta)}`}
+                          </span>
+                        )}
                       </td>
                       <td>
                         <div className="player-cell">
@@ -876,7 +924,7 @@ export default function App() {
                               {lang === "zh" ? p.name : p.nickname || ""}
                             </div>
                             <div className="mobile-player-stats mono">
-                              {lang === "zh" ? p.countryZh || p.country : p.country} · £{p.prizeMoney.toLocaleString()} · {p.winRate}% · {p.centuries ?? 0} {t.colCenturies}
+                              {lang === "zh" ? p.countryZh || p.country : p.country} · £{(p.displayPrize || 0).toLocaleString()} · {p.winRate}% · {p.centuries ?? 0} {t.colCenturies}
                             </div>
                           </div>
                         </div>
@@ -884,7 +932,7 @@ export default function App() {
                       <td className="hide-mobile">
                         <span className={`country-tag ${p.country === "CHN" ? "chn" : ""}`}>{lang === "zh" ? p.countryZh || p.country : p.country}</span>
                       </td>
-                      <td className="mono hide-mobile">£{p.prizeMoney.toLocaleString()}</td>
+                      <td className="mono hide-mobile">£{(p.displayPrize || 0).toLocaleString()}</td>
                       <td className="mono" style={{ color: p.titles > 0 ? "var(--gold)" : "var(--text-muted)", fontWeight: p.titles > 0 ? 700 : 400 }}>
                         {p.titles}
                       </td>
@@ -901,7 +949,8 @@ export default function App() {
                       <td className="mono hide-mobile" style={{ color: "var(--gold)" }}>{p.centuries ?? "-"}</td>
                       <td className="mono hide-mobile">{p.ast ? `${p.ast}s` : "-"}</td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
