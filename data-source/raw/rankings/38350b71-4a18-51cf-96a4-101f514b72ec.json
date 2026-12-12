@@ -1109,10 +1109,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:24564b03-cfd6-474c-a653-0268241d632f",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:15860676-6802-4c5d-a06e-ce1356e8cdb7",
       "attributes": {
         "position": 42,
-        "prizeMoney": 115275,
+        "prizeMoney": 115600,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -1123,7 +1123,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "24564b03-cfd6-474c-a653-0268241d632f"
+            "id": "15860676-6802-4c5d-a06e-ce1356e8cdb7"
           }
         },
         "ranking": {
@@ -1136,10 +1136,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:15860676-6802-4c5d-a06e-ce1356e8cdb7",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:24564b03-cfd6-474c-a653-0268241d632f",
       "attributes": {
         "position": 43,
-        "prizeMoney": 115100,
+        "prizeMoney": 115275,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -1150,7 +1150,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "15860676-6802-4c5d-a06e-ce1356e8cdb7"
+            "id": "24564b03-cfd6-474c-a653-0268241d632f"
           }
         },
         "ranking": {
@@ -4964,42 +4964,6 @@
     },
     {
       "type": "participant",
-      "id": "24564b03-cfd6-474c-a653-0268241d632f",
-      "attributes": {
-        "firstName": "Zak",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Surety",
-        "customSurname": null,
-        "nickname": "The Sure Thing",
-        "customNickname": "The Sure Thing",
-        "playerSlug": "zak-surety",
-        "dob": "1991-10-04",
-        "customDob": null,
-        "country": "ENG",
-        "countryCode": "gb-eng",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2014,
-        "customTurnedPro": 2014,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "24564b03-cfd6-474c-a653-0268241d632f",
-          "profile": "824996f0-9b94-11ee-a374-adc81d8d39cb.png",
-          "appProfile": null,
-          "leftSide": "8223e680-9b94-11ee-aa19-fb98ab6c4947.png",
-          "rightSide": "82a23e40-9b94-11ee-b2a6-33360e91f939.png",
-          "movingProfile": "801ef800-9f74-11ee-8522-4572867c4115.webm"
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/24564b03-cfd6-474c-a653-0268241d632f"
-      }
-    },
-    {
-      "type": "participant",
       "id": "15860676-6802-4c5d-a06e-ce1356e8cdb7",
       "attributes": {
         "firstName": "Liam",
@@ -5032,6 +4996,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/15860676-6802-4c5d-a06e-ce1356e8cdb7"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "24564b03-cfd6-474c-a653-0268241d632f",
+      "attributes": {
+        "firstName": "Zak",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Surety",
+        "customSurname": null,
+        "nickname": "The Sure Thing",
+        "customNickname": "The Sure Thing",
+        "playerSlug": "zak-surety",
+        "dob": "1991-10-04",
+        "customDob": null,
+        "country": "ENG",
+        "countryCode": "gb-eng",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2014,
+        "customTurnedPro": 2014,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "24564b03-cfd6-474c-a653-0268241d632f",
+          "profile": "824996f0-9b94-11ee-a374-adc81d8d39cb.png",
+          "appProfile": null,
+          "leftSide": "8223e680-9b94-11ee-aa19-fb98ab6c4947.png",
+          "rightSide": "82a23e40-9b94-11ee-b2a6-33360e91f939.png",
+          "movingProfile": "801ef800-9f74-11ee-8522-4572867c4115.webm"
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/24564b03-cfd6-474c-a653-0268241d632f"
       }
     },
     {
