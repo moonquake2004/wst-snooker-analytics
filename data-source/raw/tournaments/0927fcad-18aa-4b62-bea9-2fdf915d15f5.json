@@ -330,7 +330,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 15,
+            "currentRanking": 14,
             "media": {
               "playerID": "f4834b43-a4d4-4810-ba79-b9a288e65f96",
               "profile": "06deb260-5273-11f0-908f-bf8b8c2b8553.png",
@@ -591,7 +591,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 12,
+            "currentRanking": 13,
             "media": {
               "playerID": "a1beeb4b-2493-476c-9682-1900eb83c2d5",
               "profile": "9e5feca0-bbd9-11f1-9451-d96cc9d0d8e6.png",
@@ -1113,7 +1113,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 13,
+            "currentRanking": 12,
             "media": {
               "playerID": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
               "profile": "159b2430-9a89-11ee-8ed5-578a471e1018.png",
@@ -1374,7 +1374,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 14,
+            "currentRanking": 15,
             "media": {
               "playerID": "c3d39c08-92fd-471b-8901-903a4bd22027",
               "profile": "039372a0-9b39-11ee-aad9-bff8f06264c6.png",
@@ -1492,7 +1492,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 15,
+            "currentRanking": 14,
             "media": {
               "playerID": "f4834b43-a4d4-4810-ba79-b9a288e65f96",
               "profile": "06deb260-5273-11f0-908f-bf8b8c2b8553.png",
@@ -1983,7 +1983,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 13,
+            "currentRanking": 12,
             "media": {
               "playerID": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
               "profile": "159b2430-9a89-11ee-8ed5-578a471e1018.png",
@@ -2157,7 +2157,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 15,
+            "currentRanking": 14,
             "media": {
               "playerID": "f4834b43-a4d4-4810-ba79-b9a288e65f96",
               "profile": "06deb260-5273-11f0-908f-bf8b8c2b8553.png",
@@ -2449,7 +2449,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 13,
+            "currentRanking": 12,
             "media": {
               "playerID": "c37aba27-5b12-4fae-8a8b-9e749c7a25f3",
               "profile": "159b2430-9a89-11ee-8ed5-578a471e1018.png",
@@ -2505,7 +2505,7 @@
             "published": true,
             "source": "imga",
             "sportradarID": null,
-            "currentRanking": 15,
+            "currentRanking": 14,
             "media": {
               "playerID": "f4834b43-a4d4-4810-ba79-b9a288e65f96",
               "profile": "06deb260-5273-11f0-908f-bf8b8c2b8553.png",
@@ -2725,7 +2725,6 @@
         }
       ],
       "stages": [],
-      "fullName": "Leasing Options UK Championship 2026",
       "stageName": null,
       "tournamentPromoImage": null
     }
