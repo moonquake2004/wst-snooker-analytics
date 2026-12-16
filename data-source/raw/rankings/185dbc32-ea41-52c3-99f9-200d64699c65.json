@@ -653,7 +653,7 @@
       "id": "185dbc32-ea41-52c3-99f9-200d64699c65:f3c7e0cf-7cb6-405e-9ba1-4d02716a20c3",
       "attributes": {
         "position": 25,
-        "prizeMoney": 307375,
+        "prizeMoney": 310975,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -1190,9 +1190,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:5d419487-e341-4301-a4f5-e493a2a78754",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
       "attributes": {
         "position": 45,
+        "prizeMoney": 156300,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "185dbc32-ea41-52c3-99f9-200d64699c65"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:5d419487-e341-4301-a4f5-e493a2a78754",
+      "attributes": {
+        "position": 46,
         "prizeMoney": 156150,
         "centuriesCount": null,
         "playerAst": null,
@@ -1219,7 +1246,7 @@
       "type": "ranking-position",
       "id": "185dbc32-ea41-52c3-99f9-200d64699c65:f5586d0e-89f5-434e-8723-65046b1d6fe9",
       "attributes": {
-        "position": 46,
+        "position": 47,
         "prizeMoney": 155300,
         "centuriesCount": null,
         "playerAst": null,
@@ -1246,7 +1273,7 @@
       "type": "ranking-position",
       "id": "185dbc32-ea41-52c3-99f9-200d64699c65:c1ac359d-8359-405b-9879-74dd9b4a5b2c",
       "attributes": {
-        "position": 47,
+        "position": 48,
         "prizeMoney": 155200,
         "centuriesCount": null,
         "playerAst": null,
@@ -1259,33 +1286,6 @@
           "data": {
             "type": "participant",
             "id": "c1ac359d-8359-405b-9879-74dd9b4a5b2c"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "185dbc32-ea41-52c3-99f9-200d64699c65"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
-      "attributes": {
-        "position": 48,
-        "prizeMoney": 152700,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1"
           }
         },
         "ranking": {
@@ -5086,6 +5086,42 @@
     },
     {
       "type": "participant",
+      "id": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
+      "attributes": {
+        "firstName": "Tom",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Ford",
+        "customSurname": null,
+        "nickname": "Model T",
+        "customNickname": "Model T",
+        "playerSlug": "tom-ford",
+        "dob": "1983-08-17",
+        "customDob": null,
+        "country": "ENG",
+        "countryCode": "gb-eng",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2000,
+        "customTurnedPro": 2000,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
+          "profile": "ec9e79c0-9f46-11ee-b7d4-9558cdaa2798.png",
+          "appProfile": null,
+          "leftSide": "ecae5840-9f46-11ee-a8d0-af37d00a0466.png",
+          "rightSide": "ec95a020-9f46-11ee-891e-cf1c675ba461.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/69df4145-0b26-4a1e-9afb-c9ae74fa3fd1"
+      }
+    },
+    {
+      "type": "participant",
       "id": "5d419487-e341-4301-a4f5-e493a2a78754",
       "attributes": {
         "firstName": "Ryan",
@@ -5190,42 +5226,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c1ac359d-8359-405b-9879-74dd9b4a5b2c"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
-      "attributes": {
-        "firstName": "Tom",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Ford",
-        "customSurname": null,
-        "nickname": "Model T",
-        "customNickname": "Model T",
-        "playerSlug": "tom-ford",
-        "dob": "1983-08-17",
-        "customDob": null,
-        "country": "ENG",
-        "countryCode": "gb-eng",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2000,
-        "customTurnedPro": 2000,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "69df4145-0b26-4a1e-9afb-c9ae74fa3fd1",
-          "profile": "ec9e79c0-9f46-11ee-b7d4-9558cdaa2798.png",
-          "appProfile": null,
-          "leftSide": "ecae5840-9f46-11ee-a8d0-af37d00a0466.png",
-          "rightSide": "ec95a020-9f46-11ee-891e-cf1c675ba461.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/69df4145-0b26-4a1e-9afb-c9ae74fa3fd1"
       }
     },
     {
