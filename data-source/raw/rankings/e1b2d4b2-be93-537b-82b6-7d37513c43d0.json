@@ -83,11 +83,11 @@
     },
     {
       "type": "ranking-position",
-      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:d935d534-e696-4292-b773-e9b8efee1ea7",
+      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:0512f55a-faea-48df-a8fc-895fbcaef511",
       "attributes": {
         "position": 4,
         "prizeMoney": null,
-        "centuriesCount": 29,
+        "centuriesCount": 30,
         "playerAst": null,
         "top4Additional": false,
         "twoYearCardSafe": false,
@@ -97,7 +97,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
+            "id": "0512f55a-faea-48df-a8fc-895fbcaef511"
           }
         },
         "ranking": {
@@ -110,7 +110,7 @@
     },
     {
       "type": "ranking-position",
-      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:0512f55a-faea-48df-a8fc-895fbcaef511",
+      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 5,
         "prizeMoney": null,
@@ -124,7 +124,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "0512f55a-faea-48df-a8fc-895fbcaef511"
+            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
           }
         },
         "ranking": {
@@ -3488,42 +3488,6 @@
     },
     {
       "type": "participant",
-      "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
-      "attributes": {
-        "firstName": "Wu",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Yize",
-        "customSurname": null,
-        "nickname": "The Lanzhou Lion",
-        "customNickname": "The Lanzhou Lion",
-        "playerSlug": "wu-yize",
-        "dob": "2003-10-14",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2021,
-        "customTurnedPro": 2021,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "d935d534-e696-4292-b773-e9b8efee1ea7",
-          "profile": "45f6a1e0-97a3-11f0-9ee5-ebebddd14d97.png",
-          "appProfile": null,
-          "leftSide": "4d6985f0-97a3-11f0-9ee5-ebebddd14d97.png",
-          "rightSide": "58054850-97a3-11f0-9ee5-ebebddd14d97.png",
-          "movingProfile": ""
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
-      }
-    },
-    {
-      "type": "participant",
       "id": "0512f55a-faea-48df-a8fc-895fbcaef511",
       "attributes": {
         "firstName": "Zhang",
@@ -3556,6 +3520,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/0512f55a-faea-48df-a8fc-895fbcaef511"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
+      "attributes": {
+        "firstName": "Wu",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Yize",
+        "customSurname": null,
+        "nickname": "The Lanzhou Lion",
+        "customNickname": "The Lanzhou Lion",
+        "playerSlug": "wu-yize",
+        "dob": "2003-10-14",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2021,
+        "customTurnedPro": 2021,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "d935d534-e696-4292-b773-e9b8efee1ea7",
+          "profile": "45f6a1e0-97a3-11f0-9ee5-ebebddd14d97.png",
+          "appProfile": null,
+          "leftSide": "4d6985f0-97a3-11f0-9ee5-ebebddd14d97.png",
+          "rightSide": "58054850-97a3-11f0-9ee5-ebebddd14d97.png",
+          "movingProfile": ""
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
       }
     },
     {
