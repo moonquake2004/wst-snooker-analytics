@@ -7,12 +7,23 @@ cd "$REPO_DIR"
 
 echo "=== [$(date '+%Y-%m-%d %H:%M:%S')] Starting daily WST snooker sync ==="
 
-# Keep local branch aligned with origin/main without failing on generated cache
-if [ -n "$(git status --porcelain scripts/__pycache__)" ]; then
-  git checkout -- scripts/__pycache__
+# Recover cleanly if a previous run left an unfinished rebase/merge
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+  git rebase --abort || true
+fi
+if [ -f .git/MERGE_HEAD ]; then
+  git merge --abort || true
 fi
 
-git pull --rebase --autostash origin main
+# Discard stale generated data changes so fast-forward pull never conflicts
+if [ -n "$(git status --porcelain scripts/__pycache__)" ]; then
+  git checkout -- scripts/__pycache__ || true
+fi
+if [ -n "$(git status --porcelain data-source public/data)" ]; then
+  git checkout -- data-source public/data || true
+fi
+
+git pull --ff-only origin main
 
 python3 scripts/refresh_live.py
 
