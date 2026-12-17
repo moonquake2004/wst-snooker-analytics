@@ -17,8 +17,6 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    env:
-      NETLIFY_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -69,9 +67,3 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
 
-      - name: Deploy to Netlify (if NETLIFY_AUTH_TOKEN secret is configured)
-        if: env.NETLIFY_TOKEN != ''
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        run: |
-          npx --yes netlify-cli deploy --prod --dir=dist --site abc7559e-b359-4a23-86ba-727b55f1da33
