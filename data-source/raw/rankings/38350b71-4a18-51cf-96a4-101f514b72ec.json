@@ -5,7 +5,7 @@
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 1,
-        "prizeMoney": 1211500,
+        "prizeMoney": 1219300,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -221,7 +221,7 @@
       "id": "38350b71-4a18-51cf-96a4-101f514b72ec:a5eecca1-8302-4739-84fc-6721627baa43",
       "attributes": {
         "position": 9,
-        "prizeMoney": 520950,
+        "prizeMoney": 528750,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -407,10 +407,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:036bc430-6c51-4d63-a366-a6ca218f7f39",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "position": 16,
-        "prizeMoney": 333775,
+        "prizeMoney": 338900,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -421,7 +421,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "036bc430-6c51-4d63-a366-a6ca218f7f39"
+            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
           }
         },
         "ranking": {
@@ -434,10 +434,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:960cd1e6-2bb4-4229-aefe-447646412bf2",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:036bc430-6c51-4d63-a366-a6ca218f7f39",
       "attributes": {
         "position": 17,
-        "prizeMoney": 331100,
+        "prizeMoney": 333775,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -448,7 +448,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
+            "id": "036bc430-6c51-4d63-a366-a6ca218f7f39"
           }
         },
         "ranking": {
@@ -785,10 +785,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:c07238de-bca9-4067-9749-00841bd06d28",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:9c842985-9f09-4bd0-aa6a-dafe523b40ee",
       "attributes": {
         "position": 30,
-        "prizeMoney": 198200,
+        "prizeMoney": 205750,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -799,7 +799,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "c07238de-bca9-4067-9749-00841bd06d28"
+            "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee"
           }
         },
         "ranking": {
@@ -812,10 +812,10 @@
     },
     {
       "type": "ranking-position",
-      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:9c842985-9f09-4bd0-aa6a-dafe523b40ee",
+      "id": "38350b71-4a18-51cf-96a4-101f514b72ec:c07238de-bca9-4067-9749-00841bd06d28",
       "attributes": {
         "position": 31,
-        "prizeMoney": 197950,
+        "prizeMoney": 198200,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -826,7 +826,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee"
+            "id": "c07238de-bca9-4067-9749-00841bd06d28"
           }
         },
         "ranking": {
@@ -4028,42 +4028,6 @@
     },
     {
       "type": "participant",
-      "id": "036bc430-6c51-4d63-a366-a6ca218f7f39",
-      "attributes": {
-        "firstName": "Jak",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Jones",
-        "customSurname": null,
-        "nickname": null,
-        "customNickname": null,
-        "playerSlug": "jak-jones",
-        "dob": "1993-07-29",
-        "customDob": null,
-        "country": "WAL",
-        "countryCode": "gb-wls",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2010,
-        "customTurnedPro": 2010,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "036bc430-6c51-4d63-a366-a6ca218f7f39",
-          "profile": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "appProfile": null,
-          "leftSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "rightSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/036bc430-6c51-4d63-a366-a6ca218f7f39"
-      }
-    },
-    {
-      "type": "participant",
       "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "firstName": "Zhou",
@@ -4096,6 +4060,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/960cd1e6-2bb4-4229-aefe-447646412bf2"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "036bc430-6c51-4d63-a366-a6ca218f7f39",
+      "attributes": {
+        "firstName": "Jak",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Jones",
+        "customSurname": null,
+        "nickname": null,
+        "customNickname": null,
+        "playerSlug": "jak-jones",
+        "dob": "1993-07-29",
+        "customDob": null,
+        "country": "WAL",
+        "countryCode": "gb-wls",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2010,
+        "customTurnedPro": 2010,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "036bc430-6c51-4d63-a366-a6ca218f7f39",
+          "profile": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "appProfile": null,
+          "leftSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "rightSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/036bc430-6c51-4d63-a366-a6ca218f7f39"
       }
     },
     {
@@ -4532,42 +4532,6 @@
     },
     {
       "type": "participant",
-      "id": "c07238de-bca9-4067-9749-00841bd06d28",
-      "attributes": {
-        "firstName": "Stephen",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Maguire",
-        "customSurname": null,
-        "nickname": "The Maverick",
-        "customNickname": "The Maverick",
-        "playerSlug": "stephen-maguire",
-        "dob": "1981-03-13",
-        "customDob": null,
-        "country": "SCT",
-        "countryCode": "gb-sct",
-        "height": null,
-        "weight": null,
-        "turnedPro": 1998,
-        "customTurnedPro": 1998,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "c07238de-bca9-4067-9749-00841bd06d28",
-          "profile": "55c0b120-9b73-11ee-b325-2f54be7c63b2.png",
-          "appProfile": null,
-          "leftSide": "55ddd610-9b73-11ee-913a-4bc98ac612d5.png",
-          "rightSide": "55447c40-9b73-11ee-b325-2f54be7c63b2.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c07238de-bca9-4067-9749-00841bd06d28"
-      }
-    },
-    {
-      "type": "participant",
       "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
       "attributes": {
         "firstName": "Pang",
@@ -4600,6 +4564,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/9c842985-9f09-4bd0-aa6a-dafe523b40ee"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "c07238de-bca9-4067-9749-00841bd06d28",
+      "attributes": {
+        "firstName": "Stephen",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Maguire",
+        "customSurname": null,
+        "nickname": "The Maverick",
+        "customNickname": "The Maverick",
+        "playerSlug": "stephen-maguire",
+        "dob": "1981-03-13",
+        "customDob": null,
+        "country": "SCT",
+        "countryCode": "gb-sct",
+        "height": null,
+        "weight": null,
+        "turnedPro": 1998,
+        "customTurnedPro": 1998,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "c07238de-bca9-4067-9749-00841bd06d28",
+          "profile": "55c0b120-9b73-11ee-b325-2f54be7c63b2.png",
+          "appProfile": null,
+          "leftSide": "55ddd610-9b73-11ee-913a-4bc98ac612d5.png",
+          "rightSide": "55447c40-9b73-11ee-b325-2f54be7c63b2.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c07238de-bca9-4067-9749-00841bd06d28"
       }
     },
     {
