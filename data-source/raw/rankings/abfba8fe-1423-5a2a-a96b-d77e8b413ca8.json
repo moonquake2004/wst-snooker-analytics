@@ -3462,7 +3462,7 @@
     "totalPages": 1
   },
   "links": {
-    "self": "https://rankings.snooker.web.gc.wstservices.co.uk/v2/abfba8fe-1423-5a2a-a96b-d77e8b413ca8"
+    "self": "https://rankings.snooker.web.gc.wstservices.co.uk/v2/abfba8fe-1423-5a2a-a96b-d77e8b413ca8?include=participant&page[size]=200"
   },
   "included": [
     {
