@@ -515,9 +515,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:9c842985-9f09-4bd0-aa6a-dafe523b40ee",
+      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:a5eecca1-8302-4739-84fc-6721627baa43",
       "attributes": {
         "position": 20,
+        "prizeMoney": null,
+        "centuriesCount": 16,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "a5eecca1-8302-4739-84fc-6721627baa43"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:9c842985-9f09-4bd0-aa6a-dafe523b40ee",
+      "attributes": {
+        "position": 21,
         "prizeMoney": null,
         "centuriesCount": 16,
         "playerAst": null,
@@ -544,7 +571,7 @@
       "type": "ranking-position",
       "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:edcdfdad-8c65-48fb-94f0-b9b3ac9ad04d",
       "attributes": {
-        "position": 21,
+        "position": 22,
         "prizeMoney": null,
         "centuriesCount": 15,
         "playerAst": null,
@@ -571,33 +598,6 @@
       "type": "ranking-position",
       "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:0106063a-5a37-47c3-9cbf-67a891012a5e",
       "attributes": {
-        "position": 22,
-        "prizeMoney": null,
-        "centuriesCount": 14,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "0106063a-5a37-47c3-9cbf-67a891012a5e"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "e1b2d4b2-be93-537b-82b6-7d37513c43d0:a5eecca1-8302-4739-84fc-6721627baa43",
-      "attributes": {
         "position": 23,
         "prizeMoney": null,
         "centuriesCount": 14,
@@ -610,7 +610,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "a5eecca1-8302-4739-84fc-6721627baa43"
+            "id": "0106063a-5a37-47c3-9cbf-67a891012a5e"
           }
         },
         "ranking": {
@@ -4064,6 +4064,42 @@
     },
     {
       "type": "participant",
+      "id": "a5eecca1-8302-4739-84fc-6721627baa43",
+      "attributes": {
+        "firstName": "John",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Higgins",
+        "customSurname": null,
+        "nickname": "Wizard of Wishaw",
+        "customNickname": null,
+        "playerSlug": "john-higgins",
+        "dob": "1975-05-18",
+        "customDob": null,
+        "country": "SCT",
+        "countryCode": "gb-sct",
+        "height": null,
+        "weight": null,
+        "turnedPro": 1992,
+        "customTurnedPro": 1992,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "a5eecca1-8302-4739-84fc-6721627baa43",
+          "profile": "09ede500-9b3d-11ee-aad9-bff8f06264c6.png",
+          "appProfile": null,
+          "leftSide": "09838a70-9b3d-11ee-aad9-bff8f06264c6.png",
+          "rightSide": "0a3d6490-9b3d-11ee-aad9-bff8f06264c6.png",
+          "movingProfile": "54482180-a982-11ee-9745-c927f1480594.webm"
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/a5eecca1-8302-4739-84fc-6721627baa43"
+      }
+    },
+    {
+      "type": "participant",
       "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
       "attributes": {
         "firstName": "Pang",
@@ -4168,42 +4204,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/0106063a-5a37-47c3-9cbf-67a891012a5e"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "a5eecca1-8302-4739-84fc-6721627baa43",
-      "attributes": {
-        "firstName": "John",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Higgins",
-        "customSurname": null,
-        "nickname": "Wizard of Wishaw",
-        "customNickname": null,
-        "playerSlug": "john-higgins",
-        "dob": "1975-05-18",
-        "customDob": null,
-        "country": "SCT",
-        "countryCode": "gb-sct",
-        "height": null,
-        "weight": null,
-        "turnedPro": 1992,
-        "customTurnedPro": 1992,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "a5eecca1-8302-4739-84fc-6721627baa43",
-          "profile": "09ede500-9b3d-11ee-aad9-bff8f06264c6.png",
-          "appProfile": null,
-          "leftSide": "09838a70-9b3d-11ee-aad9-bff8f06264c6.png",
-          "rightSide": "0a3d6490-9b3d-11ee-aad9-bff8f06264c6.png",
-          "movingProfile": "54482180-a982-11ee-9745-c927f1480594.webm"
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/a5eecca1-8302-4739-84fc-6721627baa43"
       }
     },
     {

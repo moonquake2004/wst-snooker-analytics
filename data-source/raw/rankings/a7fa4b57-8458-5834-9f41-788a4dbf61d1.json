@@ -29,9 +29,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 2,
+        "prizeMoney": 383000,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
+      "attributes": {
+        "position": 3,
         "prizeMoney": 381500,
         "centuriesCount": null,
         "playerAst": null,
@@ -58,7 +85,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4",
       "attributes": {
-        "position": 3,
+        "position": 4,
         "prizeMoney": 361650,
         "centuriesCount": null,
         "playerAst": null,
@@ -71,33 +98,6 @@
           "data": {
             "type": "participant",
             "id": "a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:d935d534-e696-4292-b773-e9b8efee1ea7",
-      "attributes": {
-        "position": 4,
-        "prizeMoney": 359000,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
           }
         },
         "ranking": {
@@ -299,9 +299,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:a5eecca1-8302-4739-84fc-6721627baa43",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "position": 12,
+        "prizeMoney": 130700,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:a5eecca1-8302-4739-84fc-6721627baa43",
+      "attributes": {
+        "position": 13,
         "prizeMoney": 129150,
         "centuriesCount": null,
         "playerAst": null,
@@ -328,7 +355,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:aaf6c342-11f7-4d03-86b3-1144a4fd92f8",
       "attributes": {
-        "position": 13,
+        "position": 14,
         "prizeMoney": 123900,
         "centuriesCount": null,
         "playerAst": null,
@@ -355,7 +382,7 @@
       "type": "ranking-position",
       "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:03fe92d3-ad85-434c-bc17-5fe02a496187",
       "attributes": {
-        "position": 14,
+        "position": 15,
         "prizeMoney": 116350,
         "centuriesCount": null,
         "playerAst": null,
@@ -368,33 +395,6 @@
           "data": {
             "type": "participant",
             "id": "03fe92d3-ad85-434c-bc17-5fe02a496187"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "a7fa4b57-8458-5834-9f41-788a4dbf61d1:960cd1e6-2bb4-4229-aefe-447646412bf2",
-      "attributes": {
-        "position": 15,
-        "prizeMoney": 106700,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
           }
         },
         "ranking": {
@@ -4348,6 +4348,42 @@
     },
     {
       "type": "participant",
+      "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
+      "attributes": {
+        "firstName": "Wu",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Yize",
+        "customSurname": null,
+        "nickname": "The Lanzhou Lion",
+        "customNickname": "The Lanzhou Lion",
+        "playerSlug": "wu-yize",
+        "dob": "2003-10-14",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2021,
+        "customTurnedPro": 2021,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "d935d534-e696-4292-b773-e9b8efee1ea7",
+          "profile": "45f6a1e0-97a3-11f0-9ee5-ebebddd14d97.png",
+          "appProfile": null,
+          "leftSide": "4d6985f0-97a3-11f0-9ee5-ebebddd14d97.png",
+          "rightSide": "58054850-97a3-11f0-9ee5-ebebddd14d97.png",
+          "movingProfile": ""
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
+      }
+    },
+    {
+      "type": "participant",
       "id": "ba7831b4-ab75-4435-946a-c6f02e4e2d4b",
       "attributes": {
         "firstName": "Mark",
@@ -4416,42 +4452,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/a8c0d3a6-706b-4bf0-8dce-9cde97fe88c4"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
-      "attributes": {
-        "firstName": "Wu",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Yize",
-        "customSurname": null,
-        "nickname": "The Lanzhou Lion",
-        "customNickname": "The Lanzhou Lion",
-        "playerSlug": "wu-yize",
-        "dob": "2003-10-14",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2021,
-        "customTurnedPro": 2021,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "d935d534-e696-4292-b773-e9b8efee1ea7",
-          "profile": "45f6a1e0-97a3-11f0-9ee5-ebebddd14d97.png",
-          "appProfile": null,
-          "leftSide": "4d6985f0-97a3-11f0-9ee5-ebebddd14d97.png",
-          "rightSide": "58054850-97a3-11f0-9ee5-ebebddd14d97.png",
-          "movingProfile": ""
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
       }
     },
     {
@@ -4708,6 +4708,42 @@
     },
     {
       "type": "participant",
+      "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
+      "attributes": {
+        "firstName": "Zhou",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Yuelong",
+        "customSurname": null,
+        "nickname": "The Jumping Dragon",
+        "customNickname": "The Jumping Dragon",
+        "playerSlug": "zhou-yuelong",
+        "dob": "1998-01-24",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2014,
+        "customTurnedPro": 2014,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "960cd1e6-2bb4-4229-aefe-447646412bf2",
+          "profile": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "appProfile": null,
+          "leftSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "rightSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "movingProfile": ""
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/960cd1e6-2bb4-4229-aefe-447646412bf2"
+      }
+    },
+    {
+      "type": "participant",
       "id": "a5eecca1-8302-4739-84fc-6721627baa43",
       "attributes": {
         "firstName": "John",
@@ -4812,42 +4848,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/03fe92d3-ad85-434c-bc17-5fe02a496187"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
-      "attributes": {
-        "firstName": "Zhou",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Yuelong",
-        "customSurname": null,
-        "nickname": "The Jumping Dragon",
-        "customNickname": "The Jumping Dragon",
-        "playerSlug": "zhou-yuelong",
-        "dob": "1998-01-24",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2014,
-        "customTurnedPro": 2014,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "960cd1e6-2bb4-4229-aefe-447646412bf2",
-          "profile": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "appProfile": null,
-          "leftSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "rightSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "movingProfile": ""
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/960cd1e6-2bb4-4229-aefe-447646412bf2"
       }
     },
     {

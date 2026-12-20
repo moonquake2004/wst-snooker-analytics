@@ -5,7 +5,7 @@
       "id": "185dbc32-ea41-52c3-99f9-200d64699c65:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 1,
-        "prizeMoney": 1316900,
+        "prizeMoney": 1340900,
         "centuriesCount": null,
         "playerAst": null,
         "top4Additional": false,
@@ -407,9 +407,36 @@
     },
     {
       "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:0512f55a-faea-48df-a8fc-895fbcaef511",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "position": 16,
+        "prizeMoney": 402300,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "185dbc32-ea41-52c3-99f9-200d64699c65"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:0512f55a-faea-48df-a8fc-895fbcaef511",
+      "attributes": {
+        "position": 17,
         "prizeMoney": 390100,
         "centuriesCount": null,
         "playerAst": null,
@@ -436,7 +463,7 @@
       "type": "ranking-position",
       "id": "185dbc32-ea41-52c3-99f9-200d64699c65:c796b82d-1040-422d-b27d-9249310b99a3",
       "attributes": {
-        "position": 17,
+        "position": 18,
         "prizeMoney": 383400,
         "centuriesCount": null,
         "playerAst": null,
@@ -449,33 +476,6 @@
           "data": {
             "type": "participant",
             "id": "c796b82d-1040-422d-b27d-9249310b99a3"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "185dbc32-ea41-52c3-99f9-200d64699c65"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "185dbc32-ea41-52c3-99f9-200d64699c65:960cd1e6-2bb4-4229-aefe-447646412bf2",
-      "attributes": {
-        "position": 18,
-        "prizeMoney": 378300,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
           }
         },
         "ranking": {
@@ -4042,6 +4042,42 @@
     },
     {
       "type": "participant",
+      "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
+      "attributes": {
+        "firstName": "Zhou",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Yuelong",
+        "customSurname": null,
+        "nickname": "The Jumping Dragon",
+        "customNickname": "The Jumping Dragon",
+        "playerSlug": "zhou-yuelong",
+        "dob": "1998-01-24",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2014,
+        "customTurnedPro": 2014,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "960cd1e6-2bb4-4229-aefe-447646412bf2",
+          "profile": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "appProfile": null,
+          "leftSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "rightSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "movingProfile": ""
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/960cd1e6-2bb4-4229-aefe-447646412bf2"
+      }
+    },
+    {
+      "type": "participant",
       "id": "0512f55a-faea-48df-a8fc-895fbcaef511",
       "attributes": {
         "firstName": "Zhang",
@@ -4110,42 +4146,6 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/c796b82d-1040-422d-b27d-9249310b99a3"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
-      "attributes": {
-        "firstName": "Zhou",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Yuelong",
-        "customSurname": null,
-        "nickname": "The Jumping Dragon",
-        "customNickname": "The Jumping Dragon",
-        "playerSlug": "zhou-yuelong",
-        "dob": "1998-01-24",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2014,
-        "customTurnedPro": 2014,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "960cd1e6-2bb4-4229-aefe-447646412bf2",
-          "profile": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "appProfile": null,
-          "leftSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "rightSide": "1d5a8680-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "movingProfile": ""
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/960cd1e6-2bb4-4229-aefe-447646412bf2"
       }
     },
     {

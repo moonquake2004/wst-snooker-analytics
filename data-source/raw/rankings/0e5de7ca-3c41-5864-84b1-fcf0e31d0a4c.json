@@ -83,9 +83,63 @@
     },
     {
       "type": "ranking-position",
-      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:036bc430-6c51-4d63-a366-a6ca218f7f39",
+      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "position": 4,
+        "prizeMoney": 58200,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:d935d534-e696-4292-b773-e9b8efee1ea7",
+      "attributes": {
+        "position": 5,
+        "prizeMoney": 54000,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:036bc430-6c51-4d63-a366-a6ca218f7f39",
+      "attributes": {
+        "position": 6,
         "prizeMoney": 50400,
         "centuriesCount": null,
         "playerAst": null,
@@ -112,7 +166,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:9c842985-9f09-4bd0-aa6a-dafe523b40ee",
       "attributes": {
-        "position": 5,
+        "position": 7,
         "prizeMoney": 39000,
         "centuriesCount": null,
         "playerAst": null,
@@ -125,60 +179,6 @@
           "data": {
             "type": "participant",
             "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:960cd1e6-2bb4-4229-aefe-447646412bf2",
-      "attributes": {
-        "position": 6,
-        "prizeMoney": 34200,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "960cd1e6-2bb4-4229-aefe-447646412bf2"
-          }
-        },
-        "ranking": {
-          "data": {
-            "type": "ranking",
-            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
-          }
-        }
-      }
-    },
-    {
-      "type": "ranking-position",
-      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:d935d534-e696-4292-b773-e9b8efee1ea7",
-      "attributes": {
-        "position": 7,
-        "prizeMoney": 30000,
-        "centuriesCount": null,
-        "playerAst": null,
-        "top4Additional": false,
-        "twoYearCardSafe": false,
-        "top64Secured": false
-      },
-      "relationships": {
-        "participant": {
-          "data": {
-            "type": "participant",
-            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
           }
         },
         "ranking": {
@@ -3637,78 +3637,6 @@
     },
     {
       "type": "participant",
-      "id": "036bc430-6c51-4d63-a366-a6ca218f7f39",
-      "attributes": {
-        "firstName": "Jak",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Jones",
-        "customSurname": null,
-        "nickname": null,
-        "customNickname": null,
-        "playerSlug": "jak-jones",
-        "dob": "1993-07-29",
-        "customDob": null,
-        "country": "WAL",
-        "countryCode": "gb-wls",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2010,
-        "customTurnedPro": 2010,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "036bc430-6c51-4d63-a366-a6ca218f7f39",
-          "profile": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "appProfile": null,
-          "leftSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "rightSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/036bc430-6c51-4d63-a366-a6ca218f7f39"
-      }
-    },
-    {
-      "type": "participant",
-      "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
-      "attributes": {
-        "firstName": "Pang",
-        "customFirstName": "Pang",
-        "middleName": null,
-        "surname": "Junxu",
-        "customSurname": "Junxu",
-        "nickname": null,
-        "customNickname": null,
-        "playerSlug": "pang-junxu",
-        "dob": "2000-02-15",
-        "customDob": null,
-        "country": "CHN",
-        "countryCode": "CN",
-        "height": null,
-        "weight": null,
-        "turnedPro": 2020,
-        "customTurnedPro": 2020,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
-          "profile": "f393b130-9b47-11ee-a4af-d7e956654f38.png",
-          "appProfile": null,
-          "leftSide": "f2f28f30-9b47-11ee-a4af-d7e956654f38.png",
-          "rightSide": "f3419990-9b47-11ee-a4af-d7e956654f38.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/9c842985-9f09-4bd0-aa6a-dafe523b40ee"
-      }
-    },
-    {
-      "type": "participant",
       "id": "960cd1e6-2bb4-4229-aefe-447646412bf2",
       "attributes": {
         "firstName": "Zhou",
@@ -3777,6 +3705,78 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "036bc430-6c51-4d63-a366-a6ca218f7f39",
+      "attributes": {
+        "firstName": "Jak",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Jones",
+        "customSurname": null,
+        "nickname": null,
+        "customNickname": null,
+        "playerSlug": "jak-jones",
+        "dob": "1993-07-29",
+        "customDob": null,
+        "country": "WAL",
+        "countryCode": "gb-wls",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2010,
+        "customTurnedPro": 2010,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "036bc430-6c51-4d63-a366-a6ca218f7f39",
+          "profile": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "appProfile": null,
+          "leftSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "rightSide": "7d773ec0-588b-11ef-8896-f9bd1bf1a8a7.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/036bc430-6c51-4d63-a366-a6ca218f7f39"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
+      "attributes": {
+        "firstName": "Pang",
+        "customFirstName": "Pang",
+        "middleName": null,
+        "surname": "Junxu",
+        "customSurname": "Junxu",
+        "nickname": null,
+        "customNickname": null,
+        "playerSlug": "pang-junxu",
+        "dob": "2000-02-15",
+        "customDob": null,
+        "country": "CHN",
+        "countryCode": "CN",
+        "height": null,
+        "weight": null,
+        "turnedPro": 2020,
+        "customTurnedPro": 2020,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "9c842985-9f09-4bd0-aa6a-dafe523b40ee",
+          "profile": "f393b130-9b47-11ee-a4af-d7e956654f38.png",
+          "appProfile": null,
+          "leftSide": "f2f28f30-9b47-11ee-a4af-d7e956654f38.png",
+          "rightSide": "f3419990-9b47-11ee-a4af-d7e956654f38.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/9c842985-9f09-4bd0-aa6a-dafe523b40ee"
       }
     },
     {
