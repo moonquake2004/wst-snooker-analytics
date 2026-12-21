@@ -434,12 +434,12 @@
     },
     {
       "type": "ranking-position",
-      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:5012642c-60cc-4ab3-a41b-b152370562eb",
+      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "position": 17,
         "prizeMoney": null,
         "centuriesCount": null,
-        "playerAst": 21.6,
+        "playerAst": 21.5,
         "top4Additional": false,
         "twoYearCardSafe": false,
         "top64Secured": false
@@ -448,7 +448,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "5012642c-60cc-4ab3-a41b-b152370562eb"
+            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
           }
         },
         "ranking": {
@@ -461,7 +461,7 @@
     },
     {
       "type": "ranking-position",
-      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:d935d534-e696-4292-b773-e9b8efee1ea7",
+      "id": "7347f311-efa4-5e8b-8484-67b9e9ee9713:5012642c-60cc-4ab3-a41b-b152370562eb",
       "attributes": {
         "position": 18,
         "prizeMoney": null,
@@ -475,7 +475,7 @@
         "participant": {
           "data": {
             "type": "participant",
-            "id": "d935d534-e696-4292-b773-e9b8efee1ea7"
+            "id": "5012642c-60cc-4ab3-a41b-b152370562eb"
           }
         },
         "ranking": {
@@ -4037,42 +4037,6 @@
     },
     {
       "type": "participant",
-      "id": "5012642c-60cc-4ab3-a41b-b152370562eb",
-      "attributes": {
-        "firstName": "Marco",
-        "customFirstName": null,
-        "middleName": null,
-        "surname": "Fu",
-        "customSurname": null,
-        "nickname": null,
-        "customNickname": null,
-        "playerSlug": "marco-fu",
-        "dob": "1978-01-08",
-        "customDob": null,
-        "country": "HKG",
-        "countryCode": "HK",
-        "height": null,
-        "weight": null,
-        "turnedPro": 1998,
-        "customTurnedPro": 1998,
-        "published": true,
-        "source": "imga",
-        "sportradarID": null,
-        "media": {
-          "playerID": "5012642c-60cc-4ab3-a41b-b152370562eb",
-          "profile": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "appProfile": null,
-          "leftSide": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "rightSide": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
-          "movingProfile": null
-        }
-      },
-      "links": {
-        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/5012642c-60cc-4ab3-a41b-b152370562eb"
-      }
-    },
-    {
-      "type": "participant",
       "id": "d935d534-e696-4292-b773-e9b8efee1ea7",
       "attributes": {
         "firstName": "Wu",
@@ -4105,6 +4069,42 @@
       },
       "links": {
         "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/d935d534-e696-4292-b773-e9b8efee1ea7"
+      }
+    },
+    {
+      "type": "participant",
+      "id": "5012642c-60cc-4ab3-a41b-b152370562eb",
+      "attributes": {
+        "firstName": "Marco",
+        "customFirstName": null,
+        "middleName": null,
+        "surname": "Fu",
+        "customSurname": null,
+        "nickname": null,
+        "customNickname": null,
+        "playerSlug": "marco-fu",
+        "dob": "1978-01-08",
+        "customDob": null,
+        "country": "HKG",
+        "countryCode": "HK",
+        "height": null,
+        "weight": null,
+        "turnedPro": 1998,
+        "customTurnedPro": 1998,
+        "published": true,
+        "source": "imga",
+        "sportradarID": null,
+        "media": {
+          "playerID": "5012642c-60cc-4ab3-a41b-b152370562eb",
+          "profile": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "appProfile": null,
+          "leftSide": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "rightSide": "1cce4c10-6fe2-11f1-bfb3-8dd882dacc28.png",
+          "movingProfile": null
+        }
+      },
+      "links": {
+        "self": "https://participants.snooker.web.gc.wstservices.co.uk/v2/5012642c-60cc-4ab3-a41b-b152370562eb"
       }
     },
     {
