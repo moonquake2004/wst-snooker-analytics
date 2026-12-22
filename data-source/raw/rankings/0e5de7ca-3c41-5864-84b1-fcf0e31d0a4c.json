@@ -2675,6 +2675,33 @@
     },
     {
       "type": "ranking-position",
+      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:3eacdd02-f355-43f0-bac9-52fea3dcc858",
+      "attributes": {
+        "position": 99,
+        "prizeMoney": 1000,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "3eacdd02-f355-43f0-bac9-52fea3dcc858"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:5d606aaf-b654-4872-a240-935f3da4e951",
       "attributes": {
         "position": 99,
@@ -2717,6 +2744,33 @@
           "data": {
             "type": "participant",
             "id": "6812d6d7-26ac-4201-98df-5647a49b8dfb"
+          }
+        },
+        "ranking": {
+          "data": {
+            "type": "ranking",
+            "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c"
+          }
+        }
+      }
+    },
+    {
+      "type": "ranking-position",
+      "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:816f5358-c4d4-4fc9-9742-5fdcdbd2ed12",
+      "attributes": {
+        "position": 99,
+        "prizeMoney": 1000,
+        "centuriesCount": null,
+        "playerAst": null,
+        "top4Additional": false,
+        "twoYearCardSafe": false,
+        "top64Secured": false
+      },
+      "relationships": {
+        "participant": {
+          "data": {
+            "type": "participant",
+            "id": "816f5358-c4d4-4fc9-9742-5fdcdbd2ed12"
           }
         },
         "ranking": {
@@ -2812,7 +2866,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:9c852ddf-cf16-4ee5-a28a-bb893d36e57c",
       "attributes": {
-        "position": 105,
+        "position": 107,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2839,7 +2893,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:a51ab643-588c-4885-a878-8fd08324953f",
       "attributes": {
-        "position": 105,
+        "position": 107,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2866,7 +2920,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:37a87bd0-792f-46ae-9377-56df3bef9034",
       "attributes": {
-        "position": 107,
+        "position": 109,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2893,7 +2947,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:4405cd91-e58e-41a2-811f-9ec95f38f488",
       "attributes": {
-        "position": 107,
+        "position": 109,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2920,7 +2974,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:b6f24593-5d7d-4e32-8f10-68bd7d2a2df5",
       "attributes": {
-        "position": 107,
+        "position": 109,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2947,7 +3001,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:cbe2d832-5b47-4b91-bf4e-1e482c875825",
       "attributes": {
-        "position": 107,
+        "position": 109,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -2974,7 +3028,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:fb8fd26f-d7f6-41af-b9e8-cc87897c1a82",
       "attributes": {
-        "position": 107,
+        "position": 109,
         "prizeMoney": 1000,
         "centuriesCount": null,
         "playerAst": null,
@@ -3001,7 +3055,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:0304ea03-eeb6-4f10-bea9-2d2519acdf15",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3028,7 +3082,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:04ee03b8-2dd9-4586-9934-5b0444629101",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3055,7 +3109,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:0b98ed65-6ded-4f44-be55-c3f0c4151810",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3082,7 +3136,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:0ffdae01-5fad-40c8-8b9f-8eb3a942ecac",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3109,7 +3163,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:21562eff-d656-45b4-bbd5-ba3142319f3e",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3136,7 +3190,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:226c7294-655e-4925-bcde-17330ddfc438",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3163,7 +3217,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:38db86e5-bbe2-48ef-966c-9d49aab9968d",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3190,7 +3244,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:40859ee8-e438-4062-aa9b-84e4e8e22bac",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3217,7 +3271,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:50da4361-072d-418d-a2a0-721866983d02",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3244,7 +3298,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:51c899b7-59c9-4303-8847-4680cbe4f060",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3271,7 +3325,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:83deba83-12f0-446d-ab47-e43f5b8ab09e",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3298,7 +3352,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:bc4020ad-76c2-42a4-8994-dd0f756d0b6a",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3325,7 +3379,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:bd9582ca-daee-418a-9e72-c325c42aa90d",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3352,7 +3406,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:c07238de-bca9-4067-9749-00841bd06d28",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3379,7 +3433,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:c3d39c08-92fd-471b-8901-903a4bd22027",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3406,7 +3460,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:c8637839-0935-4c68-8de2-6e50604e1856",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3433,7 +3487,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:cc2c8bf7-0c67-4751-9e36-7b86718164b1",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3460,7 +3514,7 @@
       "type": "ranking-position",
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c:ccf048cf-1b82-4041-ab2b-aa62f03098fb",
       "attributes": {
-        "position": 112,
+        "position": 114,
         "prizeMoney": 0,
         "centuriesCount": null,
         "playerAst": null,
@@ -3485,7 +3539,7 @@
     }
   ],
   "meta": {
-    "totalCount": 129,
+    "totalCount": 131,
     "totalPages": 1
   },
   "links": {
@@ -3497,7 +3551,7 @@
       "id": "0e5de7ca-3c41-5864-84b1-fcf0e31d0a4c",
       "attributes": {
         "name": "BetVictor Series 2026-2027",
-        "recalculateAfter": "BetVictor Rankings before 2026 Scottish Open",
+        "recalculateAfter": "BetVictor Rankings after 2027 Welsh Open",
         "rankingType": "livePrizeMoney",
         "live": true,
         "rankingOrder": 3,
